@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Europe – European Fashion &amp; Clothing</title>
+  <style>
+    :root {
+      --bg: #fff;
+      --fg: #1a1a1a;
+      --soft: #f4efe8;
+      --line: #ddd;
+      box-sizing: border-box;
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #141211;
+        --fg: #f3ece2;
+        --soft: #1f1b18;
+        --line: #3a332d
+      }
+    }
+
+    html {
+      scroll-padding-top: 70px
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-weight: 300
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 28px 16px;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, .45), transparent);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      color: #fff;
+      transition: background .35s, padding .35s, box-shadow .35s;
+    }
+
+    header.scrolled {
+      background: transparent;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+      padding-bottom: 10px;
+      box-shadow: 0 2px 14px rgba(0, 0, 0, .25);
+    }
+
+    .logo {
+      font-size: 22px;
+      letter-spacing: .12em;
+      font-weight: 300
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      font-size: 12px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      font-weight: 500
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+      text-underline-offset: 6px
+    }
+
+    .burger {
+      display: none;
+      background: none;
+      border: 0;
+      color: inherit;
+      font-size: 24px
+    }
+
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 420px;
+      overflow: hidden;
+      color: #fff
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1s;
+      display: flex;
+      align-items: center;
+      padding: 0 6vw;
+      background-size: cover;
+      background-position: center
+    }
+
+    .slide.on {
+      opacity: 1
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, .35)
+    }
+
+    .slide h1 {
+      position: relative;
+      font-size: clamp(48px, 11vw, 150px);
+      font-weight: 200;
+      letter-spacing: .02em;
+      line-height: 1
+    }
+
+    .s1 {
+      background-color: #a8631f;
+      background-image: url('https://www.otaa.com/cdn/shop/files/hero-bf-c3.jpg?v=1793782610&width=2560')
+    }
+
+    .s2 {
+      background-color: #c0752a;
+      background-image: url('https://fashionmagazine.mblycdn.com/fm/resized/2025/06/w2400/Milano-m-str-S26-0368.jpg')
+    }
+
+    .s3 {
+      background-color: #7a3a14;
+      background-image: url('https://cdn.shopify.com/s/files/1/0182/8937/files/Walk-the-talk_tommy-ton-trunk-archive-0_large.jpg?v=1584599506')
+    }
+
+    .hbar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 6vw;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 500
+    }
+
+    .dots {
+      display: flex;
+      gap: 14px
+    }
+
+    .dots button {
+      width: 46px;
+      height: 2px;
+      border: 0;
+      background: rgba(255, 255, 255, .4);
+      cursor: pointer
+    }
+
+    .dots button.on {
+      background: #fff
+    }
+
+    .arrow {
+      background: none;
+      border: 0;
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      text-transform: uppercase;
+      letter-spacing: .08em
+    }
+
+    .cats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-top: 4px
+    }
+
+    .cat {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px
+    }
+
+    .cat .bg {
+      position: absolute;
+      inset: 0;
+      transition: transform .8s;
+      background-size: cover;
+      background-position: center top
+    }
+
+    .cat::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, .55), transparent 55%)
+    }
+
+    .cat:hover .bg {
+      transform: scale(1.06)
+    }
+
+    .c1 .bg {
+      background-color: #5a3512;
+      background-image: url('https://www.otaa.com/cdn/shop/files/2026-6-1otaa00696_1.jpg?v=1782897974&width=1100')
+    }
+
+    .c2 .bg {
+      background-color: #8d5420;
+      background-image: url('https://www.cdnensemble.xyz/pub/media/catalog/product/cache/391a5e1abf666a8c41861a6cd6227bf9/1/8/181024an41-1.jpg')
+    }
+
+    .c3 .bg {
+      background-color: #3b210c;
+      background-image: url('https://www.littletags.com/cdn/shop/files/winter-edit.jpg?v=1794463275&width=3600')
+    }
+
+    .cat h2,
+    .cat a {
+      position: relative;
+      z-index: 1
+    }
+
+    .cat h2 {
+      font-size: clamp(26px, 3.4vw, 44px);
+      font-weight: 300;
+      letter-spacing: .02em
+    }
+
+    .cat a {
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: underline;
+      margin-top: 6px;
+      width: max-content
+    }
+
+    /* ===== TRENDING COLLECTIONS ===== */
+    .coll-section {
+      padding: 72px 6vw 56px;
+      text-align: center
+    }
+
+    .coll-section .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: 600
+    }
+
+    .coll-section .eyebrow::before,
+    .coll-section .eyebrow::after {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: currentColor
+    }
+
+    .coll-section h2 {
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: 200;
+      margin: 12px 0 10px
+    }
+
+    .coll-section p.sub {
+      opacity: .65;
+      font-size: 14px
+    }
+
+    .coll-gallery {
+      display: flex;
+      gap: 10px;
+      height: 400px;
+      margin-top: 34px;
+      text-align: left
+    }
+
+    .coll-panel {
+      position: relative;
+      flex: 0.45;
+      min-width: 70px;
+      ;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      background-size: cover;
+      background-position: center top;
+      filter: brightness(.78);
+      transition: flex .6s cubic-bezier(.2, .8, .2, 1), filter .4s
+    }
+
+    .coll-panel:hover {
+      filter: brightness(.95)
+    }
+
+    .coll-panel.active {
+      flex: 6;
+      filter: brightness(1)
+    }
+
+    .coll-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(40, 28, 20, .8), transparent 62%)
+    }
+
+    .coll-num {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      z-index: 2;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #fff;
+      background: rgba(60, 45, 35, .5);
+      padding: 3px 10px;
+      border-radius: 20px
+    }
+
+    .coll-cap {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 20px;
+      z-index: 2;
+      color: #fff;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: .4s .2s
+    }
+
+    .coll-panel.active .coll-cap {
+      opacity: 1;
+      transform: none
+    }
+
+    .coll-cap h3 {
+      font-size: 26px;
+      font-weight: 300
+    }
+
+    .coll-cap p {
+      font-size: 13px;
+      opacity: .8;
+      margin: 3px 0 12px
+    }
+
+    .coll-btn {
+      background: #fff;
+      color: #4d3a2d;
+      border: 0;
+      cursor: pointer;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 1px;
+      transition: .25s
+    }
+
+    .coll-btn:hover {
+      background: #c9a97a;
+      color: #fff
+    }
+
+    @media(max-width:860px) {
+      .coll-gallery {
+        height: 290px;
+        gap: 6px
+      }
+
+      .coll-panel {
+        border-radius: 12px
+      }
+
+      .coll-panel.active {
+        flex: 5
+      }
+
+      .coll-num {
+        top: 8px;
+        left: 8px;
+        font-size: 11px
+      }
+
+      .coll-cap {
+        left: 12px;
+        right: 12px;
+        bottom: 12px
+      }
+
+      .coll-cap h3 {
+        font-size: 17px
+      }
+
+      .coll-cap p {
+        font-size: 12px
+      }
+    }
+
+    /* ===== ALL THAT YOU NEED ===== */
+    .need {
+      padding: 40px 0 24px
+    }
+
+    .need-title {
+      text-align: center;
+      font-size: clamp(26px, 5vw, 44px);
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      padding: 0 6vw
+    }
+
+    .need-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px 4px
+    }
+
+    .need-item {
+      display: block;
+      color: var(--fg)
+    }
+
+    .need-img {
+      position: relative;
+      aspect-ratio: 1/.8;
+      overflow: hidden;
+      background-color: #d9bfa8;
+      background-image: var(--img);
+      background-size: cover;
+      background-position: center top;
+      transition: filter .3s
+    }
+
+    .need-item:hover .need-img {
+      filter: brightness(.9)
+    }
+
+    .need-label {
+      display: block;
+      padding: 6px 4px 0;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: .06em;
+      text-transform: uppercase
+    }
+
+    .need-img.sale {
+      background: linear-gradient(160deg, #7b5c9e, #4e3a6e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      font-size: clamp(22px, 4.6vw, 44px);
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: .03em;
+      padding: 12px
+    }
+
+    @media(min-width:1000px) {
+      .need-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px 6px
+      }
+
+      .need-label {
+        font-size: 14px
+      }
+    }
+
+    /* ===== BRAND RUNNING STRIP ===== */
+    .bstrip {
+      margin-top: 4px;
+      padding: 64px 0 56px;
+      background: #fff;
+      color: #1a1a1a;
+      overflow: hidden;
+      text-align: center
+    }
+
+    .bstrip .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: 600
+    }
+
+    .bstrip .eyebrow::before,
+    .bstrip .eyebrow::after {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: currentColor
+    }
+
+    .bstrip h2 {
+      font-size: clamp(28px, 4.6vw, 44px);
+      font-weight: 200;
+      margin: 12px 0 34px;
+      padding: 0 6vw
+    }
+
+    .mq {
+      overflow: hidden;
+      padding: 12px 0;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)
+    }
+
+    .mq-track {
+      display: flex;
+      width: max-content;
+      animation: mq var(--dur, 60s) linear infinite;
+      will-change: transform
+    }
+
+    .mq.rev .mq-track {
+      animation-direction: reverse
+    }
+
+    .mq-item {
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(18px, 2.4vw, 28px);
+      font-weight: 400;
+      letter-spacing: .01em;
+      padding: 0 5px
+    }
+
+    .mq-item img {
+      height: clamp(30px, 4vw, 46px);
+      width: auto;
+      max-width: 170px;
+      object-fit: contain;
+      mix-blend-mode: multiply
+    }
+
+    .mq-item:hover img {
+      mix-blend-mode: normal;
+      filter: none;
+      opacity: 1
+    }
+
+    @keyframes mq {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mq-track {
+        animation-duration: 240s
+      }
+    }
+
+    @media(max-width:760px) {
+      .bstrip {
+        padding: 48px 0 40px
+      }
+
+      .mq-item {
+        padding: 0 5px
+      }
+
+    }
+
+    /* ===== BRAND SHOWCASE ===== */
+    .bs {
+      position: relative;
+      height: min(92vh, 760px);
+      min-height: 520px;
+      margin-top: 4px;
+      color: #fff;
+      overflow: hidden;
+      background: #2b1f16
+    }
+
+    .bs-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center top;
+      opacity: 0;
+      transition: opacity .9s;
+      filter: brightness(.7)
+    }
+
+    .bs-bg.on {
+      opacity: 1
+    }
+
+    .bs-card {
+      position: absolute;
+      left: 50%;
+      top: 9%;
+      bottom: 20%;
+      width: min(62%, 860px);
+      transform: translateX(-50%);
+      border-radius: 22px;
+      background: rgba(30, 20, 12, .45);
+      backdrop-filter: blur(3px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px
+    }
+
+    .bs-title {
+      font-size: clamp(40px, 8vw, 96px);
+      font-weight: 600;
+      letter-spacing: .06em;
+      line-height: 1
+    }
+
+    .bs-brand {
+      font-size: clamp(11px, 1.6vw, 16px);
+      letter-spacing: .4em;
+      margin-top: 6px
+    }
+
+    .bs-tag {
+      font-family: Georgia, serif;
+      font-size: clamp(14px, 1.8vw, 20px);
+      max-width: 34ch;
+      margin: 22px 0 24px;
+      line-height: 1.5
+    }
+
+    .bs-shop {
+      border: 1px solid #fff;
+      background: transparent;
+      color: #fff;
+      border-radius: 40px;
+      padding: 13px 34px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      cursor: pointer;
+      transition: .25s
+    }
+
+    .bs-shop:hover {
+      background: #fff;
+      color: #2b1f16
+    }
+
+    .bs-tabs {
+      position: absolute;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 50px;
+      background: rgba(40, 30, 20, .55);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, .25);
+      max-width: 94vw;
+      overflow-x: auto;
+      scrollbar-width: none
+    }
+
+    .bs-tab {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 0;
+      cursor: pointer;
+      color: #fff;
+      background: rgba(255, 255, 255, .08);
+      font-family: Georgia, serif;
+      font-size: 17px;
+      padding: 5px 20px 5px 5px;
+      border-radius: 40px;
+      white-space: nowrap;
+      transition: .3s
+    }
+
+    .bs-tab i {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-size: cover;
+      background-position: center top;
+      border: 2px solid rgba(255, 255, 255, .5)
+    }
+
+    .bs-tab.on {
+      background: #fff;
+      color: #2b1f16
+    }
+
+    .bs-bar {
+      position: absolute;
+      left: 6vw;
+      right: 6vw;
+      bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .bs-track {
+      flex: 1;
+      height: 3px;
+      background: rgba(255, 255, 255, .35);
+      border-radius: 3px;
+      overflow: hidden
+    }
+
+    .bs-fill {
+      height: 100%;
+      width: 0;
+      background: #fff
+    }
+
+    .bs-pause {
+      background: none;
+      border: 0;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      width: 28px
+    }
+
+    @media(max-width:760px) {
+      .bs {
+        height: 600px
+      }
+
+      .bs-card {
+        width: 88%;
+        top: 6%;
+        bottom: 26%
+      }
+
+      .bs-tab {
+        font-size: 14px;
+        padding-right: 14px
+      }
+
+      .bs-tab i {
+        width: 30px;
+        height: 30px
+      }
+
+      .bs-tabs {
+        bottom: 70px
+      }
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--soft);
+      margin-top: 4px
+    }
+
+    .split div {
+      padding: 8vw 6vw
+    }
+
+    .split h2 {
+      font-size: clamp(28px, 4vw, 52px);
+      font-weight: 200;
+      margin-bottom: 16px
+    }
+
+    .split p {
+      line-height: 1.7;
+      max-width: 46ch
+    }
+
+    .split .art {
+      background-color: #b9722c;
+      background-image: url('https://www.otaa.com/cdn/shop/files/photo_1.jpg?v=1782235767&width=1100');
+      background-size: cover;
+      background-position: center top;
+      min-height: 320px
+    }
+
+    .stay {
+      position: relative;
+      margin-top: 4px;
+      padding: 90px 20px;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)), url('https://www.otaa.com/cdn/shop/files/hero-bf-c3.jpg?v=1793782610&width=2560') center/cover, #2a1608
+    }
+
+    .stay h2 {
+      font-size: clamp(32px, 5vw, 60px);
+      font-weight: 200
+    }
+
+    .stay a {
+      display: inline-block;
+      margin-top: 14px;
+      font-style: italic;
+      border-bottom: 1px solid #fff;
+      font-size: 20px
+    }
+
+    footer {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      padding: 56px 6vw;
+      text-align: center;
+      font-size: 13px
+    }
+
+    footer h3 {
+      font-weight: 200;
+      font-size: 22px;
+      margin-bottom: 16px
+    }
+
+    footer ul {
+      list-style: none;
+      line-height: 2;
+      color: #777
+    }
+
+    footer input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--fg);
+      font: inherit
+    }
+
+    footer button {
+      margin-top: 10px;
+      padding: 12px 22px;
+      background: var(--fg);
+      color: var(--bg);
+      border: 0;
+      cursor: pointer;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: 11px
+    }
+
+    #msg {
+      margin-top: 10px;
+      font-size: 12px;
+      min-height: 16px
+    }
+
+    .copy {
+      text-align: center;
+      font-size: 11px;
+      color: #888;
+      padding: 0 0 28px
+    }
+
+    @media(max-width:760px) {
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(15, 15, 15, 0.75);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        flex-direction: column;
+        padding: 18px 28px;
+        border-bottom: 1px solid var(--line)
+      }
+
+      nav.open {
+        display: flex
+      }
+
+      .burger {
+        display: block
+      }
+
+      .cats,
+      .split,
+      footer {
+        grid-template-columns: 1fr
+      }
+
+      .cat {
+        aspect-ratio: 4/3
+      }
+
+      .hbar span.hide {
+        display: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="shop.html">EUROPE</a>
+    <nav id="nav">
+      <a href="#fort">Men</a>
+      <a href="#dunes">Women</a>
+      <a href="#havelis">Kids</a>
+      <a href="category.html">Categories</a>
+      <a href="clothshope.html">Catalog</a>
+      <a href="#collections">Collections</a>
+      <a href="#need">Shop All</a>
+      <a href="#brands">Fashion Houses</a>
+      <a href="#culture">Heritage</a>
+      <a href="#stay">Stores</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="slide s1 on">
+      <h1>EURO STYLE</h1>
+    </div>
+    <div class="slide s2">
+      <h1>PARIS COUTURE</h1>
+    </div>
+    <div class="slide s3">
+      <h1>MILAN TAILORING</h1>
+    </div>
+    <div class="hbar">
+      <button class="arrow" id="prev">← <span id="lbl">Explore</span></button>
+      <div class="dots" id="dots"></div>
+      <a class="hide" href="#stay"><span class="hide">Shop the look →</span></a>
+    </div>
+  </section>
+
+  <section class="cats" id="fort">
+    <div class="cat c1">
+      <div class="bg"></div>
+      <h2>MEN</h2><a href="clothshope.html#men">Shop now</a>
+    </div>
+    <div class="cat c2" id="dunes">
+      <div class="bg"></div>
+      <h2>WOMEN</h2><a href="clothshope.html#women">Shop now</a>
+    </div>
+    <div class="cat c3" id="havelis">
+      <div class="bg"></div>
+      <h2>KIDS</h2><a href="clothshope.html#children">Shop now</a>
+    </div>
+  </section>
+
+  <section class="coll-section" id="collections">
+    <span class="eyebrow">TRENDING NOW</span>
+    <h2>Trending Collections</h2>
+    <p class="sub">Hover or tap to explore — the gallery changes automatically every 5 seconds.</p>
+    <div class="coll-gallery" id="collGallery">
+      <div class="coll-panel active"
+        style="background-color:#cdbba6; background-image:url('https://fashionmagazine.mblycdn.com/fm/resized/2025/06/w2400/Milano-m-str-S26-0368.jpg')">
+
+        <div class="coll-cap">
+          <h3>Men's Tailoring</h3>
+          <p>Suits, shirts and jackets</p><button class="coll-btn" data-coll="Men">SHOP NOW →</button>
+        </div>
+      </div>
+      <div class="coll-panel"
+        style="background-color:#d9bfa8; background-image:url('https://cdn.shopify.com/s/files/1/0182/8937/files/Walk-the-talk_tommy-ton-trunk-archive-0_large.jpg?v=1584599506')">
+
+        <div class="coll-cap">
+          <h3>Women's Dresses</h3>
+          <p>Dresses, coats and knitwear</p><button class="coll-btn" data-coll="Women">SHOP NOW →</button>
+        </div>
+      </div>
+      <div class="coll-panel"
+        style="background-color:#cfc5a8; background-image:url('https://www.otaa.com/cdn/shop/files/2026-6-1otaa00696_1.jpg?v=1782897974&width=1100')">
+
+        <div class="coll-cap">
+          <h3>Kids Corner</h3>
+          <p>Playful European kidswear</p><button class="coll-btn" data-coll="Kids">SHOP NOW →</button>
+        </div>
+      </div>
+      <div class="coll-panel"
+        style="background-color:#d9bfa8; background-image:url('https://cdn.shopify.com/s/files/1/0182/8937/files/Walk-the-talk_tommy-ton-trunk-archive-0_large.jpg?v=1584599506')">
+
+        <div class="coll-cap">
+          <h3>Women's Dresses</h3>
+          <p>Dresses, coats and knitwear</p><button class="coll-btn" data-coll="Women">SHOP NOW →</button>
+        </div>
+      </div>
+      <div class="coll-panel"
+        style="background-color:#c9b49c; background-image:url('https://www.otaa.com/cdn/shop/files/photo_150.jpg?v=1782232073&width=1100')">
+
+        <div class="coll-cap">
+          <h3>Footwear</h3>
+          <p>Sneakers, loafers, heels</p><button class="coll-btn" data-coll="Footwear">SHOP NOW →</button>
+        </div>
+      </div>
+      <div class="coll-panel"
+        style="background-color:#d6c1a3; background-image:url('https://www.otaa.com/cdn/shop/files/photo_92.jpg?v=1782232463&width=1100')">
+
+        <div class="coll-cap">
+          <h3>Accessories</h3>
+          <p>Bags, scarves, sunglasses</p><button class="coll-btn" data-coll="Accessories">SHOP NOW →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ALL THAT YOU NEED ===== -->
+  <section class="need" id="need">
+    <h2 class="need-title">All That You Need</h2>
+    <div class="need-grid">
+      <a class="need-item" href="clothshope.html#men">
+        <div class="need-img" style="--img:url('https://fashionmagazine.mblycdn.com/fm/resized/2025/06/w2400/Milano-m-str-S26-0368.jpg');background-color:#2d3b57"></div>
+        <span class="need-label">Clothing</span>
+      </a>
+      <a class="need-item" href="clothshope.html#accessories">
+        <div class="need-img" style="--img:url('https://www.otaa.com/cdn/shop/files/photo_92.jpg?v=1782232463&width=1100');background-color:#8a8fa3"></div>
+        <span class="need-label">Watches</span>
+      </a>
+      <a class="need-item" href="clothshope.html#accessories">
+        <div class="need-img" style="--img:url('https://www.otaa.com/cdn/shop/files/photo_150.jpg?v=1782232073&width=1100');background-color:#3f6a5a"></div>
+        <span class="need-label">Shoes</span>
+      </a>
+      <a class="need-item" href="clothshope.html#accessories">
+        <div class="need-img" style="--img:url('https://www.otaa.com/cdn/shop/files/hero-bf-c3.jpg?v=1793782610&width=2560');background-color:#4a6fb5"></div>
+        <span class="need-label">Travel &amp; Accessories</span>
+      </a>
+      <a class="need-item" href="clothshope.html#women">
+        <div class="need-img" style="--img:url('https://www.otaa.com/cdn/shop/files/photo_1.jpg?v=1782235767&width=1100');background-color:#cfe0ea"></div>
+        <span class="need-label">Fragrances</span>
+      </a>
+      <a class="need-item" href="clothshope.html#women">
+        <div class="need-img" style="--img:url('https://www.cdnensemble.xyz/pub/media/catalog/product/cache/391a5e1abf666a8c41861a6cd6227bf9/1/8/181024an41-1.jpg');background-color:#7fa8c9"></div>
+        <span class="need-label">Home</span>
+      </a>
+      <a class="need-item" href="clothshope.html#accessories">
+        <div class="need-img" style="--img:url('https://cdn.shopify.com/s/files/1/0182/8937/files/Walk-the-talk_tommy-ton-trunk-archive-0_large.jpg?v=1584599506');background-color:#a3262b"></div>
+        <span class="need-label">Eyewear</span>
+      </a>
+      <a class="need-item" href="clothshope.html#women">
+        <div class="need-img" style="--img:url('https://www.otaa.com/cdn/shop/files/2026-6-1otaa00696_1.jpg?v=1782897974&width=1100');background-color:#a8232f"></div>
+        <span class="need-label">Indiluxe</span>
+      </a>
+      <a class="need-item" href="clothshope.html#men">
+        <div class="need-img" style="--img:url('https://www.littletags.com/cdn/shop/files/winter-edit.jpg?v=1794463275&width=3600');background-color:#5b3a8c"></div>
+        <span class="need-label">Winter</span>
+      </a>
+      <a class="need-item" href="clothshope.html#men">
+        <div class="need-img" style="--img:url('https://www.cdnensemble.xyz/pub/media/catalog/product/cache/391a5e1abf666a8c41861a6cd6227bf9/1/8/181024an41-1.jpg');background-color:#b8201f"></div>
+        <span class="need-label">Innerwear</span>
+      </a>
+      <a class="need-item" href="clothshope.html#children">
+        <div class="need-img" style="--img:url('https://www.littletags.com/cdn/shop/files/winter-edit.jpg?v=1794463275&width=3600');background-color:#e6a9b0"></div>
+        <span class="need-label">Kids</span>
+      </a>
+      <a class="need-item" href="clothshope.html#men">
+        <div class="need-img sale">THE CLEARANCE SALE</div>
+        <span class="need-label">Shop Now</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== BRAND RUNNING STRIP ===== -->
+  <section class="bstrip" id="brandstrip">
+    <span class="eyebrow">OUR PARTNERS</span>
+    <h2>Brands We Work With</h2>
+    <div class="mq" style="--dur:55s">
+      <div class="mq-track" id="mq1"></div>
+    </div>
+    <div class="mq rev" style="--dur:60s">
+      <div class="mq-track" id="mq2"></div>
+    </div>
+  </section>
+
+  <section class="bs" id="brands">
+    <div id="bsBgs"></div>
+    <div class="bs-card">
+      <div class="bs-title" id="bsTitle"></div>
+      <div class="bs-brand">EUROPE FASHION HOUSE</div>
+      <p class="bs-tag" id="bsTag"></p>
+      <button class="bs-shop" id="bsShop">SHOP NOW</button>
+    </div>
+    <div class="bs-tabs" id="bsTabs"></div>
+    <div class="bs-bar">
+      <span id="bsCount"></span>
+      <div class="bs-track">
+        <div class="bs-fill" id="bsFill"></div>
+      </div>
+      <button class="bs-pause" id="bsPause" aria-label="Pause">❚❚</button>
+    </div>
+  </section>
+
+  <section class="split" id="culture">
+    <div class="art"></div>
+    <div>
+      <h2>Crafted in Europe, worn everywhere</h2>
+      <p>From Parisian elegance and Italian tailoring to British heritage and Nordic minimalism, European fashion
+        is built on fine fabrics and careful craftsmanship. Discover timeless pieces for men, women and kids,
+        designed to look good season after season.</p>
+    </div>
+  </section>
+
+  <section class="stay" id="stay">
+    <h2>Find your store</h2>
+    <a href="#">Go to Store Locator</a>
+  </section>
+
+  <footer>
+    <div>
+      <h3>Shop</h3>
+      <ul>
+        <li>New Arrivals</li>
+        <li>Sale</li>
+        <li>Gift Cards</li>
+        <li>Size Guide</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Newsletter</h3>
+      <input id="email" type="email" placeholder="Enter your email address">
+      <button id="sub">Subscribe</button>
+      <div id="msg"></div>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li>info@europe.example</li>
+        <li>Customer Care</li>
+        <li>Shipping &amp; Returns</li>
+        <li>Terms of Use</li>
+      </ul>
+    </div>
+  </footer>
+  <p class="copy">© 2026 Europe. All rights reserved.</p>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')], dots = document.getElementById('dots'), lbl = document.getElementById('lbl');
+    const names = ['Euro Style', 'Couture', 'Tailoring']; let i = 0, t;
+    slides.forEach((_, n) => { const b = document.createElement('button'); b.onclick = () => go(n); dots.appendChild(b) });
+    function go(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle('on', k === i));
+      [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+      lbl.textContent = names[i]; clearInterval(t); t = setInterval(() => go(i + 1), 5000)
+    }
+    document.getElementById('prev').onclick = () => go(i - 1);
+    go(0);
+    document.getElementById('burger').onclick = () => document.getElementById('nav').classList.toggle('open');
+    document.getElementById('sub').onclick = () => {
+      const v = document.getElementById('email').value.trim(), m = document.getElementById('msg');
+      m.textContent = /^\S+@\S+\.\S+$/.test(v) ? 'Thank you for subscribing!' : 'Please enter a valid email.'
+    };
+
+    /* ===== TRENDING COLLECTIONS JS ===== */
+    const panels = [...document.querySelectorAll('.coll-panel')];
+    const collGallery = document.getElementById('collGallery');
+    const AUTO_MS = 5000;
+    const canHover = window.matchMedia('(hover: hover)').matches;
+    let collIndex = 0, collTimer = null;
+    function activateColl(n) { collIndex = n; panels.forEach((p, idx) => p.classList.toggle('active', idx === n)) }
+    function startAuto() { stopAuto(); collTimer = setInterval(() => activateColl((collIndex + 1) % panels.length), AUTO_MS) }
+    function stopAuto() { clearInterval(collTimer); collTimer = null }
+    panels.forEach((el, n) => {
+      el.addEventListener('click', () => activateColl(n));
+      el.addEventListener('mouseenter', () => { if (canHover) activateColl(n) });
+    });
+    if (canHover) {
+      collGallery.addEventListener('mouseenter', stopAuto);
+      collGallery.addEventListener('mouseleave', startAuto);
+    }
+    collGallery.addEventListener('click', (e) => {
+      if (!canHover) startAuto();
+      const btn = e.target.closest('[data-coll]');
+      if (btn) {
+        e.stopPropagation();
+        const section = btn.dataset.coll === 'Women'
+          ? 'women'
+          : btn.dataset.coll === 'Kids'
+            ? 'children'
+            : btn.dataset.coll === 'Accessories' || btn.dataset.coll === 'Footwear'
+              ? 'accessories'
+              : 'men';
+        location.href = `clothshope.html#${section}`;
+      }
+    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopAuto(); else startAuto() });
+    startAuto();
+
+    /* ===== BRAND RUNNING STRIP JS =====
+       Each brand: [name, logoURL]. Brands with logoURL = '' are skipped
+       until you paste their logo address here. */
+    (function () {
+      const BRANDS = [
+        ['Ermenegildo Zegna', 'https://www.zegnagroup.com/wp-content/themes/zegna-group/build/images/logo-black@2x.png'],
+        ['Loro Piana', 'https://ii.loropiana.com/on/demandware.static/Sites-loropiana-b2c-international-Site/-/default/dwa7247cb7/images/LoroPiana-logo.svg'],
+        ['Reda 1865', 'https://www.reda1865.com/wp-content/uploads/2026/02/Reda_Logo_Corporate.svg'],
+        ['Vaibhav Overseas', 'https://vaibhav-overseas.com/assets/images/vaibhavoverseas.png'],
+        ['Albini', 'https://www.albinigroup.com/wp-content/uploads/2024/07/albini_logo-1.svg'],
+        ['Thomas Mason', 'https://www.albinigroup.com/wp-content/uploads/2024/07/TM_logo.svg'],
+        ['Holland & Sherry', 'https://apparel.hollandandsherry.com/Content/Public/images/H_S_logo.svg'],
+        ['Dormeuil', 'https://cdn.shopify.com/s/files/1/0073/8132/files/dromeuil-logo-suits-black-highres.jpg?12756657731593525666'],
+        ['Scabal', 'https://scabal.com/cdn/shop/files/scabal_logo_shopify.png?v=1707844044'],
+        ['Raymond', 'https://myraymond.com/cdn/shop/files/logo_desktop.png?v=1710233582&width=440'],
+        ['Reid & Taylor', 'https://reidandtaylor.in/cdn/shop/files/Website_Logo.png?v=1788861518&width=400'],
+        ['Linen Club', 'https://www.linenclub.com/media/logo/stores/1/linenclub-site-logo.png'],
+        // ---- waiting for logo URL ----
+        ['Vitale Barberis Canonico', ''], ['Arvind', ''], ["Siyaram's", ''], ['Malayalam', ''], ['OCM', ''],
+        ['Söktaş', ''], ['J.Hampstead', ''], ['Cadini', ''], ['Canetti', ''], ['Marconi', ''], ['Velardi', ''],
+        ['Cerruti 1881', ''], ['Drago', ''], ['Zignone', ''], ['Piacenza 1733', ''], ['Marzotto', ''],
+        ['Guabello', ''], ['Carlo Barbera', ''], ['Tallia di Delfino', ''], ['Solbiati', ''], ['Taroni', ''], ['Mantero', '']
+      ].filter(b => b[1]);
+
+      function item(name, url) {
+        const el = document.createElement('span');
+        el.className = 'mq-item';
+        const img = new Image();
+        img.alt = name; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+        img.onerror = () => { el.textContent = name; el.classList.add('txt') };
+        img.src = url;
+        el.appendChild(img);
+        return el;
+      }
+      const half = Math.ceil(BRANDS.length / 2);
+      [BRANDS.slice(0, half), BRANDS.slice(half)].forEach((list, n) => {
+        const track = document.getElementById('mq' + (n + 1));
+        // repeat enough times to overfill wide screens; even count of copies => seamless -50% loop
+        [0, 1, 2, 3].forEach(() => list.forEach(([name, url]) => track.appendChild(item(name, url))));
+      });
+    })();
+
+    /* ===== BRAND SHOWCASE JS ===== */
+    (function () {
+      const DATA = [
+        { name: 'Paris Couture', title: 'COUTURE', tag: 'Elegant dresses, tailored coats and chic everyday outfits.', img: 'https://www.otaa.com/cdn/shop/files/hero-bf-c3.jpg?v=1793782610&width=2560' },
+        { name: 'Milan Tailoring', title: 'TAILORING', tag: 'Sharp suits, fine wool and Italian leather shoes.', img: 'https://fashionmagazine.mblycdn.com/fm/resized/2025/06/w2400/Milano-m-str-S26-0368.jpg' },
+        { name: 'London Heritage', title: 'HERITAGE', tag: 'Trench coats, tweed jackets and classic knitwear.', img: 'https://www.otaa.com/cdn/shop/files/photo_1.jpg?v=1782235767&width=1100' },
+        { name: 'Nordic Minimal', title: 'MINIMAL', tag: 'Wool sweaters, neutral tones and clean, simple cuts.', img: 'https://cdn.shopify.com/s/files/1/0182/8937/files/Walk-the-talk_tommy-ton-trunk-archive-0_large.jpg?v=1584599506' }
+      ];
+      const DUR = 5000;
+      const bgs = document.getElementById('bsBgs'), tabs = document.getElementById('bsTabs');
+      const fill = document.getElementById('bsFill'), pauseBtn = document.getElementById('bsPause');
+      let cur = 0, elapsed = 0, paused = false, last = performance.now();
+      DATA.forEach((d, n) => {
+        const bg = document.createElement('div');
+        bg.className = 'bs-bg';
+        bg.style.backgroundImage = `url('${d.img}')`;
+        bgs.appendChild(bg);
+        const tb = document.createElement('button');
+        tb.className = 'bs-tab';
+        tb.innerHTML = `<i style="background-image:url('${d.img}')"></i>${d.name}`;
+        tb.onclick = () => show(n);
+        tabs.appendChild(tb);
+      });
+      function show(n) {
+        cur = (n + DATA.length) % DATA.length; elapsed = 0;
+        [...bgs.children].forEach((b, k) => b.classList.toggle('on', k === cur));
+        [...tabs.children].forEach((b, k) => b.classList.toggle('on', k === cur));
+        document.getElementById('bsTitle').textContent = DATA[cur].title;
+        document.getElementById('bsTag').textContent = DATA[cur].tag;
+        document.getElementById('bsCount').textContent = (cur + 1) + '  |  ' + DATA.length;
+      }
+      function tick(now) {
+        const dt = now - last; last = now;
+        if (!paused && !document.hidden) { elapsed += dt; if (elapsed >= DUR) show(cur + 1) }
+        fill.style.width = Math.min(elapsed / DUR * 100, 100) + '%';
+        requestAnimationFrame(tick);
+      }
+      pauseBtn.onclick = () => { paused = !paused; pauseBtn.textContent = paused ? '▶' : '❚❚' };
+      document.getElementById('bsShop').onclick = () => {
+        location.href = `clothshope.html#${cur === 0 ? 'women' : 'men'}`;
+      };
+      show(0); requestAnimationFrame(tick);
+    })();
+
+    /* ===== STICKY HEADER ===== */
+    const hdr = document.querySelector('header');
+    function onScroll() { hdr.classList.toggle('scrolled', window.scrollY > 40) }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+
+</html>

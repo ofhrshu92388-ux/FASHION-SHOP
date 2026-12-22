@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fashion Catalog</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--text:#222;--muted:#777;--line:#e6e6e6;--green:#3f7a3a;--gold:#8a5a00;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Lato",system-ui,-apple-system,"Segoe UI",sans-serif;padding-top:env(safe-area-inset-top,0px)}
+[hidden]{display:none!important}
+button{font:inherit}
+.nav{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;padding:14px;border-bottom:1px solid var(--line)}
+.nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:0 0 4px;cursor:pointer}
+.nav button.on{color:var(--text);font-weight:700;border-color:var(--text)}
+.subnav{display:flex;gap:10px;justify-content:center;padding:16px 14px 0}
+.subnav button{background:#fff;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:8px 20px;cursor:pointer}
+.subnav button.on{color:#fff;background:var(--text);border-color:var(--text);font-weight:700}
+.layout{display:grid;grid-template-columns:1fr;gap:24px;max-width:1280px;margin:0 auto;padding:20px}
+.layout.open{grid-template-columns:240px 1fr}
+aside{display:none;border:1px solid var(--line);border-radius:10px;padding:16px;align-self:start;position:sticky;top:12px}
+.layout.open aside{display:block}
+aside h3{margin:16px 0 8px;font-size:14px}
+aside h3:first-child{margin-top:0}
+.head{display:flex;align-items:center;gap:12px}
+.ftog{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.layout.open .ftog{border-color:var(--text)}
+.ftog svg{width:20px;height:20px}
+.cat{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--gold);font-weight:700}
+.cat i{width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.f{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:14px}
+.f label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.f span{color:var(--muted);font-size:13px}
+input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.top h1{font-size:20px;margin:0}
+.top h1 small{color:var(--muted);font-weight:400;font-size:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+input[type=search],select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text);font-size:14px}
+.nav .admin-link{display:inline-flex;align-items:center;color:var(--muted);font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:0 0 4px}
+.nav .admin-link:hover{color:var(--text);text-decoration:underline;text-underline-offset:5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px}
+.card{text-align:center;position:relative;cursor:pointer}
+.img{border:1px solid var(--line);aspect-ratio:3/4;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:#fff}
+.img svg{width:70%;height:90%}
+.img img{width:100%;height:100%;object-fit:cover;display:block}
+.heart{position:absolute;top:10px;right:12px;background:none;border:0;font-size:22px;cursor:pointer;color:var(--muted);line-height:1;padding:4px;z-index:1}
+.heart.on{color:#c0392b}
+.brand{margin:12px 0 4px;font-size:15px;letter-spacing:.03em;text-transform:uppercase}
+.name{font-size:13px;color:var(--muted);padding:0 8px;min-height:36px}
+.price{margin-top:6px;font-size:15px}
+.price s{color:var(--muted);font-size:12px;margin:0 6px}
+.price b{color:var(--green);font-weight:600;font-size:13px}
+.empty{text-align:center;color:var(--muted);padding:60px 0}
+
+/* ===== product detail ===== */
+.pd{position:fixed;inset:0;z-index:50;background:#0c0c0c;color:#fff;overflow:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.lx-r1{position:sticky;top:0;z-index:5;background:#0c0c0c;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 28px}
+.lx-l{display:flex;gap:16px;align-items:center;font-size:13px;letter-spacing:.12em;font-weight:700;min-width:150px}
+.lx-l button{background:none;border:1px solid #555;color:#fff;border-radius:999px;padding:5px 14px;cursor:pointer;letter-spacing:0;font-weight:400;font-size:13px}
+.lx-logo{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;letter-spacing:.18em;font-weight:600;text-align:center;line-height:1}
+.lx-ic{display:flex;gap:18px;font-size:18px;min-width:150px;justify-content:flex-end}
+.pd-card{background:#f4f2ee;color:#222;border-radius:22px;margin:6px auto 24px;max-width:1280px;width:calc(100% - 32px);overflow:hidden}
+.pd-in{padding:28px 28px 30px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px}
+.gal{display:flex;gap:24px;align-items:flex-start;align-self:start;position:sticky;top:84px}
+.dots{display:flex;flex-direction:column;gap:20px;padding-top:40px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#bbb;cursor:pointer;display:block}
+.dots i.on{background:#222}
+.stack{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.pbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pbar .btn{font-size:13px;color:#222;border:1px dashed #777;border-radius:8px;padding:8px 12px;cursor:pointer;background:transparent}
+.pbar .btn.del{border-style:solid;border-color:#c0392b;color:#c0392b}
+.pbar .btn:hover{background:#fff}
+.pbar small{color:#777;font-size:12px}
+.sw{position:relative}
+.track{display:flex;flex-direction:column;height:calc(100vh - 190px);min-height:360px;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.arr{position:absolute;left:50%;transform:translateX(-50%);z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid #ccc;background:rgba(255,255,255,.92);font-size:20px;line-height:1;cursor:pointer;color:#111}
+.arr.l{top:10px}.arr.r{bottom:10px}
+.slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden;touch-action:pan-y;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+.slide.z{cursor:zoom-out;touch-action:none}
+.slide img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:50% 50%;will-change:transform;-webkit-user-drag:none;pointer-events:none}
+.slide svg{width:70%;height:90%;transform-origin:50% 50%;pointer-events:none}
+.zc{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;z-index:2}
+.zc button{width:38px;height:38px;border-radius:50%;border:1px solid #ccc;background:#fff;cursor:pointer;font-size:18px;line-height:1;color:#111}
+.zlv{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:4px 10px;border-radius:999px;z-index:2;pointer-events:none}
+.tag{position:absolute;left:12px;top:12px;background:#111;color:#fff;font-size:11px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;z-index:2;pointer-events:none}
+.crumb{font-size:13px;color:var(--muted);letter-spacing:.04em;margin-bottom:14px}
+.pinfo h2,.pn{font-family:"Cormorant Garamond",Georgia,serif}
+.pinfo h2{margin:0;font-size:30px;letter-spacing:.14em;font-weight:600;text-transform:uppercase}
+.pn{font-size:21px;margin:8px 0 14px}
+.sold{color:var(--muted);font-size:15px}.sold b{color:var(--text);font-weight:600}
+.pr{display:flex;align-items:center;gap:12px;margin:18px 0 4px;font-size:26px;font-weight:700;flex-wrap:wrap}
+.pr s{font-size:17px;color:var(--muted);font-weight:400}
+.pr em{font-style:normal;color:var(--green);font-size:18px}
+.pr .sp{flex:1}
+.ico{background:none;border:0;color:#222;cursor:pointer;padding:4px;font-size:26px;line-height:1}
+.ico.on{color:#c0392b}
+.tax{color:var(--muted);font-size:16px;margin-bottom:18px}
+.perks{display:flex;align-items:center;gap:14px;border:1px solid #d6d2c9;border-radius:16px;padding:12px 16px;font-size:17px;margin-bottom:18px}
+.perks div{display:flex}
+.perks div i{width:34px;height:44px;border-radius:8px;margin-right:-8px}
+.emi{font-size:19px;margin:0 0 18px}
+.offers{background:#ebe8e2;border-radius:12px;padding:18px 22px;margin-bottom:26px}
+.offers .oh{display:flex;justify-content:space-between;font-size:20px;margin-bottom:12px}
+.offers .oh a{color:#222;font-weight:700;font-size:16px;cursor:pointer}
+.offers p{margin:10px 0 0;font-size:15px;line-height:1.5;color:#444;padding-left:30px;position:relative}
+.offers p:before{content:"🏷️";position:absolute;left:0;top:0;font-size:16px}
+.lbl{font-size:19px;margin:6px 0 12px}.lbl span{color:var(--muted);margin-left:10px;font-size:17px}
+.swatch{display:inline-block;width:34px;height:34px;border-radius:50%;border:2px solid #111;margin-bottom:22px}
+.sizes{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.sz{width:52px;height:52px;border:1px solid #999;border-radius:0;background:transparent;font-size:16px;cursor:pointer}
+.sz.on{border:2px solid #111;color:#111;font-weight:700}
+.sz[disabled]{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.hint{color:var(--muted);font-size:14px;margin-bottom:20px}
+.acts{display:flex;gap:12px;position:sticky;bottom:0;background:#f4f2ee;padding:14px 0;z-index:2}
+.acts button{flex:1;height:52px;border-radius:0;font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.acts .buy{background:transparent;color:#111;border:2px solid #111}
+.acts .add{background:#111;color:#fff;border:2px solid #111}
+.dlv{margin:18px 0 6px;font-size:14px;color:#666}
+.dlv b{display:block;color:#111;font-size:17px;margin-top:2px}
+.pin{display:flex;gap:8px;margin:14px 0 6px}
+.pin input{flex:1;padding:12px;border:1px solid #999;background:#fff;font-size:15px}
+.pin button{padding:0 22px;background:#111;color:#fff;border:0;cursor:pointer;letter-spacing:.06em}
+.pmsg{font-size:14px;color:var(--green);min-height:20px;margin-bottom:6px}
+.ret{display:flex;align-items:center;gap:14px;border:1px solid #d6d2c9;border-radius:12px;padding:14px 18px;margin:10px 0 6px;font-size:14px;background:#faf9f6}
+.ret a{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;border-bottom:1px solid #111;width:max-content;margin-top:4px;cursor:pointer}
+.tabs{display:flex;gap:48px;justify-content:center;border-bottom:1px solid #cfcac0;margin:0 28px;overflow-x:auto}
+.tabs button{background:none;border:0;padding:18px 0;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#777;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button.on{color:#111;border-color:#111;font-weight:700}
+.tp{padding:34px 28px;text-align:center;max-width:920px;margin:0 auto}
+.tp h3,.rel h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 16px;font-weight:600}
+.tp p{font-size:15px;line-height:1.7;color:#444;margin:0 0 10px}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;text-align:left;background:#ebe8e2;padding:14px 28px;margin-top:22px}
+.feat div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;font-size:14px;border-bottom:1px solid #d9d5cc}
+.feat span{color:#888;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.rel{padding:10px 28px 44px;text-align:center}
+.rel-g{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.rc{cursor:pointer;text-align:center}
+.rc .im{aspect-ratio:3/4;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.rc .im svg{width:70%;height:90%}
+.rc b{display:block;margin-top:10px;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.rc span{display:block;font-size:12px;color:#666;padding:0 6px;margin:4px 0}
+.rc em{font-style:normal;font-size:14px}
+.rc em s{color:#888;font-size:12px;margin:0 6px}
+.rc em u{text-decoration:none;color:var(--green);font-size:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:99;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.on{opacity:1}
+@media(max-width:900px){
+  .layout,.layout.open{grid-template-columns:1fr;padding:12px}aside{position:static}
+  .grid{grid-template-columns:repeat(2,1fr);gap:20px 12px}
+  .lx-r1{padding:10px 14px}
+  .lx-l{min-width:0}.lx-l span{display:none}.lx-ic{min-width:0}
+  .lx-logo{font-size:18px;letter-spacing:.12em}
+  .pd-card{width:calc(100% - 16px);border-radius:16px}
+  .pd-in{grid-template-columns:1fr;padding:14px 14px 20px;gap:20px}
+  .dots{display:none}
+  .gal{position:static}
+  .track{height:75vh}
+  .tabs{gap:24px;margin:0 14px}
+  .tp{padding:26px 14px}.feat{grid-template-columns:1fr;padding:6px 16px}
+  .rel{padding:10px 14px 30px}.rel-g{grid-template-columns:repeat(2,1fr);gap:14px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="admin-link" href="shop.html">Shop</a>
+  <a class="admin-link" href="category.html">Categories</a>
+  <button data-sec="men" class="on">Men</button>
+  <button data-sec="women">Women</button>
+  <button data-sec="children">Children</button>
+  <button data-sec="accessories">Accessories</button>
+  <a class="admin-link" href="admin.html">Admin</a>
+</nav>
+<section class="sec" data-sec="men"></section>
+<section class="sec" data-sec="women" hidden></section>
+<section class="sec" data-sec="children" hidden></section>
+<section class="sec" data-sec="accessories" hidden></section>
+<div class="toast"></div>
+
+<script>
+/* ================= helpers ================= */
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const fmt=n=>n.toLocaleString("en-IN");
+const COL=[{n:"Off White",c:"#e8dfd0"},{n:"Navy",c:"#2b3a55"},{n:"Beige",c:"#c9c3b6"},{n:"Olive",c:"#7a8a6a"},{n:"Sky",c:"#b8c4d4"},{n:"Charcoal",c:"#3a3a3a"},{n:"Tan",c:"#d9b99b"},{n:"Maroon",c:"#8a2f2f"},{n:"Sage",c:"#a9b7a0"},{n:"Cream",c:"#e5e1d8"}];
+const colorOf=n=>(COL.find(x=>n.startsWith(x.n))||COL[0]);
+const S='stroke="rgba(0,0,0,.22)" stroke-width="1.2"';
+const wrap=b=>`<svg viewBox="0 0 100 130" aria-hidden="true">${b}</svg>`;
+function toast(m){const t=document.querySelector(".toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200)}
+
+function art(c,t){
+  t=t||"";
+  if(/Trouser|Jeans|Pants|Skirt/.test(t))return wrap(`<path d="M30 10h40l7 112H55L50 54l-5 68H23z" fill="${c}" ${S}/>`);
+  if(/Bag|Wallet|Watch|Belt|Sunglass|Cap|Scarf|Jewel|Hair|Socks/.test(t))return wrap(`<path d="M24 52h52l7 68H17z" fill="${c}" ${S}/><path d="M38 52c0-26 24-26 24 0" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-linecap="round"/>`);
+  return wrap(`<path d="M30 10l12-6q8 8 16 0l12 6 22 18-10 22-10-6v70H28V44l-10 6L8 28z" fill="${c}" ${S}/>`);
+}
+
+/* ================= IMAGES (code me hard-code) =================
+   MEN_IMAGES: sab products ke liye default photos (repeat hoti hain).
+   PHOTOS: kisi ek product ki apni 5 photos. Key = "Colour + Name" (card jaisa). */
+const MEN_IMAGES=[
+  /* "https://...photo1.jpg", "https://...photo2.jpg", */
+];
+const IMGS={men:MEN_IMAGES,women:[],children:[],acc:[]};
+const PHOTOS={
+  "Navy Slim Fit Jeans":[
+    "https://in.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-monogram-surplus-skate-jeans--HWD22WD1O650_PM1_Cropped%20view.png?wid=2400&hei=2400",
+    "https://cdn-images.farfetch-contents.com/40/76/50/35/40765035_98232063_1000.jpg",
+    "https://in.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-laser-print-skate-pants--HWD07WPL8650_PM2_Front%20view.png?wid=2400&hei=2400"
+  ],
+  "Off White Slim Fit Jeans":[
+    "https://in.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-monogram-surplus-skate-jeans--HWD22WD1O650_PM1_Cropped%20view.png?wid=2400&hei=2400",
+    "https://cdn-images.farfetch-contents.com/40/76/50/35/40765035_98232063_1000.jpg",
+    "https://in.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-laser-print-skate-pants--HWD07WPL8650_PM2_Front%20view.png?wid=2400&hei=2400"
+  ],
+  "Beige Tapered Fit Jeans":["https://cdn-images.farfetch-contents.com/40/76/50/35/40765035_98232063_1000.jpg"],
+  "Olive Straight Fit Jeans":["https://in.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-laser-print-skate-pants--HWD07WPL8650_PM2_Front%20view.png?wid=2400&hei=2400"],
+
+  "Beige Pique Polo T-Shirt":[
+    "https://d3vfig6e0r0snz.cloudfront.net/rcYjnYuenaTH5vyDF/images/products/345c3f64c9c7f875528e6f6584b481ba.webp",
+    "https://cdn.shopify.com/s/files/1/0774/7865/8352/files/UTS414.JE0241.jpg?v=1795627670&width=1080"
+  ],
+  "Beige Logo Crew Neck T-Shirt":["https://cdn.shopify.com/s/files/1/0774/7865/8352/files/UTS414.JE0241.jpg?v=1795627670&width=1080"],
+
+  "Navy Cotton Formal Shirt":[
+    "https://cdn.shopify.com/s/files/1/0670/5578/0143/files/GMS26-003260093277_1_480x.jpg?v=1773472842"
+  ],
+  "Olive Slim Fit Formal Shirt":[
+    "https://cdn.shopify.com/s/files/1/0670/5578/0143/files/GMS26-003260093277_1_480x.jpg?v=1773472842"
+  ],
+
+  "Navy Chino Trousers":[
+    "https://blackberrys.com/cdn/shop/files/dl003528b2_1.jpg?v=1784643457&width=700",
+    "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRmx2UQCqH9tvnpsFJrJSt_AJOsbfxlysYTHCtrbGS6HXGA27K8ubefjd9q5oA0QCKk5nUTUqhtOUuHQAMTLn2Vs7-H2gvLqxKr1_uYOOaWCHvHXRStbFv-HA",
+    "https://in.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-shell-down-snow-pants--HWP02WAKE900_PM2_Front%20view.png?wid=2400&hei=2400"
+  ],
+  "Olive Cargo Trousers":["https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRmx2UQCqH9tvnpsFJrJSt_AJOsbfxlysYTHCtrbGS6HXGA27K8ubefjd9q5oA0QCKk5nUTUqhtOUuHQAMTLn2Vs7-H2gvLqxKr1_uYOOaWCHvHXRStbFv-HA"],
+  "Sky Relaxed Fit Trousers":["https://in.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-shell-down-snow-pants--HWP02WAKE900_PM2_Front%20view.png?wid=2400&hei=2400"],
+
+  "Navy Regular Fit Jacket":[
+    "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000410562060001/dbLHIbW3dEb-410562060001_5.jpg",
+    "https://www.perona.com/cdn/shop/files/2026_sept-15_perona-1076-copy-ijObPDXuUW.jpg?v=1793436262&width=1100",
+    "https://assets.christiandior.com/is/image/diorprod/LOOK_H_26_4_LOOK_080_E02?$r4x5_raw$&crop=0,0,4000,5000&wid=1536&hei=1920&scale=0.9600&bfc=on&qlt=80"
+  ],
+  "Off White Wool Overcoat":["https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000410562060001/dbLHIbW3dEb-410562060001_5.jpg"],
+  "Beige Single-Breasted Blazer":["https://www.perona.com/cdn/shop/files/2026_sept-15_perona-1076-copy-ijObPDXuUW.jpg?v=1793436262&width=1100"],
+
+  "Navy Hooded Sweatshirt":[
+    "https://d3vfig6e0r0snz.cloudfront.net/rcYjnYuenaTH5vyDF/images/products/fd9bd5ef7385cda05ac2ba72d11449b0.webp",
+    "https://in.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-reflective-signature-hoodie--HVY71WZA8900_PM1_Cropped%20view.png?wid=2400&hei=2400",
+    "https://d3vfig6e0r0snz.cloudfront.net/rcYjnYuenaTH5vyDF/images/products/0166c971949e175d9f16a501378e5fff.webp"
+  ],
+  "Off White Zip-Up Hoodie":["https://in.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-reflective-signature-hoodie--HVY71WZA8900_PM1_Cropped%20view.png?wid=2400&hei=2400"],
+
+  "Beige Textured Formal Suit":[
+    "https://d3vfig6e0r0snz.cloudfront.net/rcYjnYuenaTH5vyDF/images/products/afb204866ca5ca756486a717c9e1aadb.webp",
+    "https://cdn.shopify.com/s/files/1/0465/0641/0140/files/Final-edited-inner_e436da26-0eec-4029-b20d-a3957d2a393e.png?v=1735282944",
+    "https://www.corneliani.com/media/catalog/product/cache/eb8a90a447cdc9e10eb64e7bd07e52bd/c/o/corneliani26ng89-9487430-030-4.jpg"
+  ],
+  "Navy Two-Piece Slim Fit Suit":["https://cdn.shopify.com/s/files/1/0465/0641/0140/files/Final-edited-inner_e436da26-0eec-4029-b20d-a3957d2a393e.png?v=1735282944"],
+  "Olive Wool Blend Suit":["https://www.corneliani.com/media/catalog/product/cache/eb8a90a447cdc9e10eb64e7bd07e52bd/c/o/corneliani26ng89-9487430-030-4.jpg"],
+
+  "Navy Crew Neck Sweater":[
+    "https://www.rails.com/cdn/shop/files/STARK-OAT-MELANGE_1_RM-801C-937C-4905.jpg?v=1790295434&width=1690",
+    "https://www.amiparis.com/cdn/shop/files/UPL409.018_971b3c33-1070-445b-9b4d-cdf54d468ceb.jpg?v=1795705305&width=2048",
+    "https://www.palzileri.com/cdn/shop/files/palzileri___CK0049-TK00160_7047___02.jpg?v=1793188353&width=2000",
+    "https://cdn.media.amplience.net/i/harryrosen/20193581047-3?$prp-3col-xl$&fmt=webp"
+  ],
+  "Off White Wool Sweater":["https://www.rails.com/cdn/shop/files/STARK-OAT-MELANGE_1_RM-801C-937C-4905.jpg?v=1790295434&width=1690"],
+  "Beige Logo Printed Sweater":["https://www.amiparis.com/cdn/shop/files/UPL409.018_971b3c33-1070-445b-9b4d-cdf54d468ceb.jpg?v=1795705305&width=2048"],
+  "Olive Cable Knit Sweater":["https://www.palzileri.com/cdn/shop/files/palzileri___CK0049-TK00160_7047___02.jpg?v=1793188353&width=2000"],
+
+  "Navy Formal Leather Shoes":[
+    "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSYvpATVe-mJWbI4eU1c7ADW-thHPC8TcMPFud2lBeDkjFGTiivM4OwyNtbSpTMp-ZjeF8UpqwutD4wCXm-OawGRpgYc9NhiSF9rEXpbsI_-fUvySHTorjoKg5O",
+    "https://media.gucci.com/style/HEXFBFBFB_South_0_160_640x640/1721839533/787476_AADHW_9552_001_100_0000_Light.jpg"
+  ],
+  "Off White Designer Sneakers":[
+    "https://in.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-lv-trainer-sneaker--BM9U5PMI20_PM1_Interior%20view.png?wid=2400&hei=2400"
+  ],
+  "Beige Casual Sneakers":["https://media.gucci.com/style/HEXFBFBFB_South_0_160_640x640/1721839533/787476_AADHW_9552_001_100_0000_Light.jpg"],
+
+  "Navy Padded Winter Jacket":["https://in.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-monogram-lightly-padded-blouson--HXB41WC0I6C3_PM2_Front%20view.png?wid=2400&hei=2400"],
+  "Off White Winter Coat":["https://in.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-embroidered-coach-jacket--HWB13WY45651_PM2_Front%20view.png?wid=2400&hei=2400"],
+  "Beige Puffer Jacket":["https://assets-jiocdn.ajio.com/medias/sys_master/root/20240125/2TWL/65b2708716fd2c6e6ac1e8ac/-473Wx593H-410456022-11644-MODEL.jpg"],
+  "Olive Wool Muffler":["https://assets-jiocdn.ajio.com/medias/sys_master/root/20240716/rIHV/669683596f60443f315056c3/-473Wx593H-410484403-02950-MODEL2.jpg"],
+
+  "Navy Chronograph Watch":["https://cgi.swisswatchexpo.com/patek-philippe_r1200x1200_q85.webp","https://cdn.swisswatchexpo.com/productphotos/9/3/patek-philippe-nautilus-travel-time-steel-mens-watch-5990a-5990-box-papers-83316_55ae4_md.jpg"],
+  "Off White Analog Watch":["https://cgi.swisswatchexpo.com/rolex_r1200x1200_q85.webp"],
+  "Beige Leather Strap Watch":["https://cdn.swisswatchexpo.com/productphotos/9/28/cartier-tank-francaise-rose-gold-diamond-ladies-watch-wjta0022-box-card-84194_be6a1_md.jpg"],
+
+  "Navy Aviator Sunglasses":["https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSPUJYwvJpL7igiF8uJPLBzcirTk3qm0iUXioeiwy4ePphfzwP_KXpeOpE2bdDLkOQhb6IOWbJgQWYA2l_DPBzd8aVLWjGI16VWPPOTjbp6rRtZxV9FQAMB","https://in.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-lv-trunk-pilot-sunglasses--Z3248U_PM1_Worn%20view.png?wid=2400&hei=2400"],
+  "Off White Wayfarer Sunglasses":["https://in.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-lv-trunk-pilot-sunglasses--Z3248U_PM1_Worn%20view.png?wid=2400&hei=2400"],
+
+  "Navy Baseball Cap":["https://fashionclinic.com/cdn/shop/files/875670_4HBJ9.1096_00.jpg?v=1787048543&width=800","https://in.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-only-lv-cap--M7633M_PM2_Front%20view.png?wid=2400&hei=2400"],
+  "Off White Bucket Hat":["https://in.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-only-lv-cap--M7633M_PM2_Front%20view.png?wid=2400&hei=2400"],
+
+  "Navy Laptop Backpack":["https://in.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-keepall-bandouliere-55--M40605_PM1_Side%20view.png?wid=2400&hei=2400","https://dtcralphlauren.scene7.com/is/image/PoloGSI/s7-1466254_alternate1?$plpDeskRF$"],
+  "Off White Messenger Bag":["https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSLMIrjwnjid3sn3OcFaEbCCa23FEPFhs7IGlOf0EmZ2K5kMPRrNndnicoJ5qESxItbuE_RJyEocPbSAC2JftoARz0c872QH5fem8Vk2jAPkVw78J3AQMm-no0","https://www.hypeelixir.com/cdn/shop/files/coach-white-cfp95-svxam.jpg?v=1794644516&width=480"],
+
+  "Navy Leather Belt":["https://img.tatacliq.com/images/i31/658Wx734H/MP000000031050402_658Wx734H_202605091234501.jpeg","https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcS78x5YIEsebrafoMiYdQnnSSmQHRmbzEgdr-gJQtMpAZ6Xa4QfS6uNS3IBKOAVpSj5VL0HKrZDGbC06HKof6uaYScSfCgAGkI486d_mKLH50o0m6ktKQR243Fa06PSeiMY74BH_4I&usqp=CAc"],
+  "Off White Reversible Belt":["https://img.tatacliq.com/images/i7/658Wx734H/MP000000012421223_658Wx734H_202203100014251.jpeg"],
+
+  "Navy Leather Wallet":["https://in.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-double-card-holder--M62170_PM1_Side%20view.png?wid=2400&hei=2400","https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQb5SJYXH6-pNN5Gl7-QYBE_zthpbkMPKgYJGTYHVdRpoEqtFYC8HyNZoKCxyXn_EnMLFsPIT5Gu4oDjvh5Sfmkj0kKBqcxIFaehGVpXQeUtDwUaMsvWlPVVtLUQrdckU-pHkBWcMA&usqp=CAc"],
+  "Off White Card Holder":["https://in.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-double-card-holder--M62170_PM1_Side%20view.png?wid=2400&hei=2400"],
+
+  "Navy Socks Pack":["https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQP8rTxilLuM0MTBFlz6-Se-8EwTX3w-VdKVP9DEfjf6HMH8B818MfG9kxLLpgsvIkaLKLu7-vvFispZwyaOIkEo4fX2a36oe_a1L9854ay66UTxVV-NNBEen4dFw_DnTZVbDN_nU4&usqp=CAc","https://assets-jiocdn.ajio.com/medias/sys_master/root1/20260518/EON7/6a0aaf9714d0c21719e26de3/-473Wx593H-410516142-244-MODEL.jpg"],
+  "Navy Cotton Vest":["https://dtcralphlauren.scene7.com/is/image/PoloGSI/s7-AI714830299510_alternate2?$plpDeskRF$"],
+  "Off White Innerwear Brief":["https://img.tatacliq.com/images/i24//658Wx734H/MP000000026761374_658Wx734H_202505280905031.jpeg"]
+};
+
+/* ================= PERSISTENT PHOTO STORE (IndexedDB) =================
+   Upload ki hui photos browser me save rehti hain, refresh ke baad bhi. */
+const MAXP=5;
+const UP={};                       /* id -> [dataURL,...] */
+const Store=(()=>{
+  let db=null;
+  const open=()=>new Promise(res=>{
+    try{
+      const r=indexedDB.open("fashion-catalog",1);
+      r.onupgradeneeded=()=>r.result.createObjectStore("photos");
+      r.onsuccess=()=>{db=r.result;res(true)};
+      r.onerror=()=>res(false);
+    }catch(e){res(false)}
+  });
+  const tx=(m)=>db.transaction("photos",m).objectStore("photos");
+  return{
+    async init(){
+      if(!await open())return;
+      await new Promise(res=>{
+        const rq=tx("readonly").openCursor();
+        rq.onsuccess=()=>{const c=rq.result;if(c){UP[c.key]=c.value;c.continue()}else res()};
+        rq.onerror=()=>res();
+      });
+    },
+    save(id){
+      if(!db)return;
+      try{ if(UP[id]&&UP[id].length)tx("readwrite").put(UP[id],id); else tx("readwrite").delete(id) }catch(e){}
+    },
+    ok(){return !!db}
+  };
+})();
+
+/* photo ko chhota (max 1400px) karke JPEG banata hai taaki storage na bhare */
+function compress(file,max=1400){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{
+      const k=Math.min(1,max/Math.max(im.width,im.height));
+      const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+      const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",.86));
+    };
+    im.onerror=()=>{URL.revokeObjectURL(url);rej()};
+    im.src=url;
+  });
+}
+
+/* ================= DATA ================= */
+function gen(defs,brands){
+  const out=[];
+  defs.forEach(([type,names,base],k)=>{
+    for(let i=0;i<4;i++){
+      const col=COL[(k*4+i*2)%COL.length];
+      const p=Math.round(base*(0.8+0.12*i)/50)*50-1;
+      const d=22+((i+k*2)%6);
+      const o=Math.round(p*100/(100-d)/50)*50-1;
+      out.push([brands[(k+i)%brands.length],col.n+" "+names[i],type,p,d,o]);
+    }
+  });
+  return out;
+}
+const MEN_B=["Selected","Lacoste","Hugo","Tommy Hilfiger","Boss","Ralph Lauren","Calvin Klein","Diesel"];
+const WOM_B=["Vero Moda","Lacoste","Only","Tommy Hilfiger","Mango","Boss","Calvin Klein","Diesel"];
+const KID_B=["Lacoste","Tommy Hilfiger","Ralph Lauren","Mango","Only","Boss"];
+const MEN_DEFS=[
+  ["Sweatshirts & Hoodies",["Hooded Sweatshirt","Zip-Up Hoodie","Crew Neck Sweatshirt","Fleece Hoodie"],5200],
+  ["Jeans",["Slim Fit Jeans","Tapered Fit Jeans","Straight Fit Jeans","Relaxed Jeans"],6500],
+  ["Blazers & Coats",["Wool Overcoat","Single-Breasted Blazer","Regular Fit Jacket","Puffer Jacket"],19000],
+  ["Formal Shirts",["Cotton Formal Shirt","Slim Fit Formal Shirt","Checked Formal Shirt","Oxford Formal Shirt"],4600],
+  ["Casual Shirts",["Oxford Casual Shirt","Linen Casual Shirt","Printed Casual Shirt","Denim Shirt"],4000],
+  ["Sweaters & Knitwear",["Crew Neck Sweater","Wool Sweater","Logo Printed Sweater","Cable Knit Sweater"],5800],
+  ["Casual Trousers",["Chino Trousers","Cargo Trousers","Relaxed Fit Trousers","Jogger Trousers"],5000],
+  ["Formal Trousers",["Slim Fit Formal Trousers","Pleated Formal Trousers","Tapered Formal Trousers","Wool Formal Trousers"],5600],
+  ["Polos & T-Shirts",["Pique Polo T-Shirt","Logo Crew Neck T-Shirt","Graphic T-Shirt","Striped Polo"],2600],
+  ["Formal Suits",["Textured Formal Suit","Two-Piece Slim Fit Suit","Wool Blend Suit","Checked Suit"],27000],
+  ["Shoes",["Formal Leather Shoes","Loafers","Designer Sneakers","Casual Sneakers"],9000],
+  ["Winter Wear",["Padded Winter Jacket","Winter Coat","Puffer Jacket","Wool Muffler"],18000],
+  ["Innerwear & Nightwear",["Cotton Vest","Innerwear Brief","Lounge Shorts","Pyjama Set"],1800]
+];
+const WOM_DEFS=[
+  ["Dresses",["Midi Wrap Dress","Bodycon Mini Dress","Floral Maxi Dress","Satin Slip Dress"],5200],
+  ["Kurtas & Ethnic",["Cotton Kurta Set","Printed Anarkali Kurta","Embroidered Straight Kurta","Palazzo Set"],5400],
+  ["Sweaters & Cardigans",["Cropped Knit Sweater","Wool Blend Cardigan","Cable Knit Sweater","Ribbed Cardigan"],4800],
+  ["Blazers & Coats",["Single-Breasted Blazer","Wool Overcoat","Belted Trench Coat","Double-Breasted Blazer"],18000],
+  ["Jeans & Jeggings",["Wide Leg Jeans","High Rise Skinny Jeans","Straight Fit Jeans","Denim Jeggings"],5200],
+  ["Tops & Tees",["Ribbed Fitted Top","Satin Cami Top","Logo Crew Neck T-Shirt","Peplum Top"],2300],
+  ["Trousers & Pants",["Slim Fit Formal Trousers","Pleated Wide Trousers","Cargo Pants","Straight Trousers"],4200],
+  ["Skirts",["Pleated Skirt","A-Line Midi Skirt","Denim Mini Skirt","Satin Skirt"],4000],
+  ["Jackets & Hoodies",["Zip-Up Hoodie","Denim Jacket","Bomber Jacket","Quilted Jacket"],6800],
+  ["Activewear",["High Waist Leggings","Seamless Sports Bra","Track Jacket","Gym Shorts"],3000]
+];
+const KID_DEFS=[
+  ["T-Shirts & Polos",["Logo T-Shirt","Pique Polo","Graphic T-Shirt","Striped T-Shirt"],1500],
+  ["Dresses & Frocks",["Party Frock","Floral Dress","A-Line Dress","Tutu Dress"],2800],
+  ["Jeans & Trousers",["Slim Fit Jeans","Cargo Trousers","Chino Trousers","Jogger Pants"],2500],
+  ["Hoodies & Sweatshirts",["Zip-Up Hoodie","Crew Neck Sweatshirt","Pullover Hoodie","Fleece Sweatshirt"],2900],
+  ["Ethnic Wear",["Kurta Set","Nehru Jacket Set","Sherwani Set","Lehenga Set"],3500],
+  ["Nightwear & Innerwear",["Cotton Night Suit","Pyjama Set","Vest Pack","Brief Pack"],1200]
+];
+const ACC={
+  men:{title:"Men Accessories",brands:["Boss","Hugo","Diesel","Armani Exchange","Calvin Klein","Ralph Lauren"],defs:[
+    ["Watches",["Chronograph Watch","Analog Watch","Leather Strap Watch","Smart Watch"],9000],
+    ["Belts",["Leather Belt","Reversible Belt","Textured Belt","Canvas Belt"],2500],
+    ["Wallets",["Leather Wallet","Card Holder","Bifold Wallet","Zip Wallet"],2800],
+    ["Sunglasses",["Aviator Sunglasses","Wayfarer Sunglasses","Round Sunglasses","Sport Sunglasses"],5500],
+    ["Caps & Hats",["Baseball Cap","Bucket Hat","Snapback Cap","Beanie"],1800],
+    ["Bags & Backpacks",["Laptop Backpack","Messenger Bag","Duffle Bag","Sling Bag"],7500],
+    ["Socks & Mufflers",["Socks Pack","Cotton Socks","Wool Socks","Wool Muffler"],900]]},
+  women:{title:"Women Accessories",brands:["Mango","Vero Moda","Only","Emporio Armani","Calvin Klein","Tommy Hilfiger"],defs:[
+    ["Handbags",["Tote Bag","Satchel Bag","Crossbody Bag","Clutch"],8500],
+    ["Jewellery",["Pendant Necklace","Hoop Earrings","Bracelet Set","Statement Ring"],3200],
+    ["Watches",["Rose Gold Watch","Analog Watch","Mesh Strap Watch","Slim Watch"],8000],
+    ["Sunglasses",["Cat-Eye Sunglasses","Oversized Sunglasses","Round Sunglasses","Square Sunglasses"],5200],
+    ["Scarves & Stoles",["Silk Scarf","Wool Stole","Printed Scarf","Pashmina Shawl"],2600],
+    ["Belts & Hair Accessories",["Waist Belt","Leather Belt","Hair Clip Set","Scrunchie Pack"],1900]]},
+  children:{title:"Children Accessories",brands:KID_B,defs:[
+    ["School Bags",["School Backpack","Lunch Bag","Pencil Pouch","Mini Backpack"],2800],
+    ["Caps & Hats",["Baseball Cap","Sun Hat","Bucket Hat","Beanie"],1200],
+    ["Hair Accessories",["Hair Band Set","Clip Set","Scrunchie Pack","Bow Set"],700],
+    ["Watches",["Digital Watch","Analog Watch","Sports Watch","Kids Smart Watch"],2500],
+    ["Sunglasses",["Round Sunglasses","Sport Sunglasses","Wayfarer Sunglasses","Aviator Sunglasses"],2200],
+    ["Socks, Gloves & Mufflers",["Socks Pack","Woolen Gloves","Muffler","Woolen Cap"],900]]}
+};
+const ACC_LABEL={men:"Men",women:"Women",children:"Children"};
+
+/* base gallery (code wali photos) */
+const baseGal=(d)=>{
+  if(PHOTOS[d.name])return PHOTOS[d.name];
+  try{return JSON.parse(d.gal)}catch(e){return[]}
+};
+/* final gallery: user ki upload ki hui photos pehle, warna code wali */
+const galOf=(el)=>{const u=UP[el.dataset.id];return u&&u.length?u:baseGal(el.dataset)};
+
+/* ================= section builder ================= */
+function build(title,types,rows,imgKey,uid){
+  const imgs=IMGS[imgKey]&&IMGS[imgKey].length?IMGS[imgKey]:MEN_IMAGES;
+  const cnt=t=>rows.filter(r=>r[2]===t).length;
+  const cards=rows.map((r,i)=>{
+    const [brand,name,type,price,disc,orig]=r,c=colorOf(name).c,id=uid+"-"+i;
+    const base=PHOTOS[name]||(imgs.length?[0,1,2,3,4].map(k=>imgs[(i+k)%imgs.length]):[]);
+    const u=UP[id],src=(u&&u.length?u:base)[0];
+    const media=src?`<img src="${esc(src)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer">`:art(c,type);
+    return `<article class="card" data-id="${id}" data-type="${esc(type)}" data-price="${price}" data-disc="${disc}" data-order="${i}" data-brand="${esc(brand)}" data-name="${esc(name)}" data-orig="${orig}" data-gal="${esc(JSON.stringify(base))}" data-search="${esc((brand+" "+name+" "+type).toLowerCase())}">
+      <button class="heart" aria-label="Wishlist">♡</button>
+      <div class="img">${media}</div>
+      <div class="brand">${esc(brand)}</div>
+      <div class="name">${esc(name)}</div>
+      <div class="price">₹${fmt(price)}<s>₹${fmt(orig)}</s><b>${disc}% Off</b></div>
+    </article>`}).join("");
+  return `<div class="layout">
+  <aside>
+    <h3>Category</h3><div class="cat"><i></i>${esc(title)}</div>
+    <h3>Product Type</h3>
+    <div class="types">${types.map(t=>`<div class="f"><label><input type="checkbox" value="${esc(t)}">${esc(t)}</label><span>${cnt(t)}</span></div>`).join("")}</div>
+  </aside>
+  <main>
+    <div class="top">
+      <div class="head">
+        <button class="ftog" aria-label="Toggle filters" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button>
+        <h1>${esc(title)} <small class="count">(${rows.length} products)</small></h1>
+      </div>
+      <div class="tools">
+        <input type="search" class="q" placeholder="Search brand or product">
+        <select class="sort">
+          <option value="">Sort: Featured</option>
+          <option value="lh">Price: Low to High</option>
+          <option value="hl">Price: High to Low</option>
+          <option value="disc">Biggest Discount</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid">${cards}</div>
+    <div class="empty" hidden>No products found</div>
+  </main>
+</div>`;
+}
+const $sec=k=>document.querySelector('.sec[data-sec="'+k+'"]');
+function buildAll(){
+  $sec("men").innerHTML=build("Men Clothes",MEN_DEFS.map(d=>d[0]),gen(MEN_DEFS,MEN_B),"men","men");
+  $sec("women").innerHTML=build("Women Clothes",WOM_DEFS.map(d=>d[0]),gen(WOM_DEFS,WOM_B),"women","women");
+  $sec("children").innerHTML=build("Children Clothes",KID_DEFS.map(d=>d[0]),gen(KID_DEFS,KID_B),"children","kids");
+  $sec("accessories").innerHTML=
+    `<div class="subnav">${Object.keys(ACC).map((k,i)=>`<button data-sub="${k}"${i?"":' class="on"'}>${ACC_LABEL[k]}</button>`).join("")}</div>`+
+    Object.keys(ACC).map((k,i)=>{const a=ACC[k];
+      return `<div class="sub" data-sub="${k}"${i?" hidden":""}>${build(a.title,a.defs.map(d=>d[0]),gen(a.defs,a.brands),"acc","acc-"+k)}</div>`}).join("");
+}
+
+/* ================= ZOOM ENGINE =================
+   Desktop: hover karke mouse hilao = magnifier, click = zoom on/off,
+            scroll wheel = zoom in/out, drag = pan.
+   Mobile : double-tap = zoom on/off, pinch = zoom, ek ungli se drag = pan.
+   Buttons: ＋ / － / ⟲ */
+const ZMIN=1,ZMAX=5;
+function makeZoom(slide){
+  const media=slide.querySelector("img,svg"),lvl=slide.querySelector(".zlv");
+  let z=1,tx=0,ty=0,drag=null,pinch=null,lastTap=0;
+  const clampPan=()=>{
+    const r=slide.getBoundingClientRect(),mx=r.width*(z-1)/2,my=r.height*(z-1)/2;
+    tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty));
+  };
+  const apply=(smooth)=>{
+    if(z<=1.001){z=1;tx=ty=0}
+    clampPan();
+    media.style.transition=smooth?"transform .22s":"none";
+    media.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;
+    slide.classList.toggle("z",z>1);
+    lvl.hidden=z<=1;lvl.textContent=Math.round(z*100)+"%";
+  };
+  /* point (cx,cy) ko jagah par rakhkar zoom */
+  const zoomAt=(nz,cx,cy,smooth)=>{
+    nz=Math.max(ZMIN,Math.min(ZMAX,nz));
+    const r=slide.getBoundingClientRect(),px=cx-(r.left+r.width/2),py=cy-(r.top+r.height/2);
+    tx=px-(px-tx)*(nz/z);ty=py-(py-ty)*(nz/z);z=nz;apply(smooth);
+  };
+  const center=()=>{const r=slide.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+  const api={
+    reset(){z=1;apply(true)},
+    toggle(cx,cy){ if(z>1)api.reset(); else zoomAt(2.5,cx,cy,true) },
+    step(f){const[cx,cy]=center();zoomAt(z*f,cx,cy,true)},
+    get z(){return z}
+  };
+
+  /* mouse */
+  slide.addEventListener("mousemove",e=>{
+    if(drag){tx=drag.tx+e.clientX-drag.x;ty=drag.ty+e.clientY-drag.y;apply();return}
+    if(z===1&&e.pointerType!=="touch"&&slide.dataset.hover==="1"){ /* hover magnifier */
+      const r=slide.getBoundingClientRect();
+      z=2.2;tx=-((e.clientX-r.left)/r.width-.5)*r.width*(z-1);ty=-((e.clientY-r.top)/r.height-.5)*r.height*(z-1);
+      apply();slide._hov=true;
+    }else if(slide._hov){
+      const r=slide.getBoundingClientRect();
+      tx=-((e.clientX-r.left)/r.width-.5)*r.width*(z-1);ty=-((e.clientY-r.top)/r.height-.5)*r.height*(z-1);apply();
+    }
+  });
+  slide.addEventListener("mouseenter",()=>{slide.dataset.hover=slide._locked?"0":"1"});
+  slide.addEventListener("mouseleave",()=>{drag=null;slide.dataset.hover="0";if(slide._hov){slide._hov=false;api.reset()}});
+  slide.addEventListener("mousedown",e=>{
+    if(e.target.closest(".zc"))return;
+    if(z>1&&!slide._hov){drag={x:e.clientX,y:e.clientY,tx,ty,moved:false};e.preventDefault()}
+  });
+  window.addEventListener("mouseup",()=>{ if(drag){drag=null} });
+  slide.addEventListener("click",e=>{
+    if(e.target.closest(".zc"))return;
+    if(slide._hov){ /* hover zoom ko lock karo / chhodo */
+      slide._hov=false;slide._locked=true;slide.dataset.hover="0";return;
+    }
+    if(slide._locked){slide._locked=false;api.reset();return}
+    if(drag&&drag.moved)return;
+    api.toggle(e.clientX,e.clientY);
+  });
+  slide.addEventListener("wheel",e=>{
+    if(slide._hov||(z===1&&!e.ctrlKey))return;  /* normal wheel = photos/page scroll (pd handler) */
+    e.preventDefault();e.stopPropagation();
+    slide._hov=false;slide._locked=true;
+    zoomAt(z*(e.deltaY<0?1.15:1/1.15),e.clientX,e.clientY);
+  },{passive:false});
+
+  /* touch */
+  const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  slide.addEventListener("touchstart",e=>{
+    if(e.target.closest(".zc"))return;
+    if(e.touches.length===2){pinch={d:dist(e.touches),z};drag=null}
+    else if(e.touches.length===1){
+      const t=e.touches[0],now=Date.now();
+      if(now-lastTap<300){api.toggle(t.clientX,t.clientY);lastTap=0;e.preventDefault();return}
+      lastTap=now;
+      if(z>1)drag={x:t.clientX,y:t.clientY,tx,ty};
+    }
+  },{passive:false});
+  slide.addEventListener("touchmove",e=>{
+    if(e.touches.length===2&&pinch){
+      e.preventDefault();
+      const cx=(e.touches[0].clientX+e.touches[1].clientX)/2,cy=(e.touches[0].clientY+e.touches[1].clientY)/2;
+      zoomAt(pinch.z*dist(e.touches)/pinch.d,cx,cy);
+    }else if(e.touches.length===1&&drag&&z>1){
+      e.preventDefault();
+      const t=e.touches[0];tx=drag.tx+t.clientX-drag.x;ty=drag.ty+t.clientY-drag.y;apply();
+    }
+  },{passive:false});
+  slide.addEventListener("touchend",e=>{if(e.touches.length<2)pinch=null;if(!e.touches.length)drag=null});
+
+  apply();
+  return api;
+}
+
+/* ================= product detail ================= */
+const pd=document.createElement("div");pd.className="pd";pd.hidden=true;document.body.appendChild(pd);
+
+/* UI band karta hai (history ko nahi chhedta) */
+function closePD(){pd.hidden=true;document.body.style.overflow=""}
+/* Back button / Escape / "← Back": history se wapas -> popstate closePD chalata hai */
+function backPD(){
+  if(pd.hidden)return;
+  if(history.state&&history.state.pd)history.back(); else closePD();
+}
+window.addEventListener("popstate",()=>{ if(!pd.hidden)closePD(); });
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pd.hidden)backPD()});
+
+/* Desktop wheel: product page par kahin bhi scroll karo ->
+   pehle gallery ki sab photos (neeche), last photo ke baad page niche jaata hai.
+   Upar scroll: pehle page upar tak aata hai, fir photos wapas. */
+pd.addEventListener("wheel",e=>{
+  const c=pd._ctl;
+  if(pd.hidden||!c||e.ctrlKey||innerWidth<=900)return;
+  const down=e.deltaY>0,up=e.deltaY<0;
+  const fwd=down&&c.idx<c.n-1, back=up&&pd.scrollTop<=0&&c.idx>0;
+  if(fwd||back){
+    e.preventDefault();
+    if(Date.now()<c.lock)return;            /* ek wheel gesture = ek photo */
+    c.idx+=down?1:-1;c.lock=Date.now()+620;c.go(c.idx);
+    return;
+  }
+  /* photos nahi badalni: gallery ke upar bhi page hi scroll ho */
+  if(e.target.closest&&e.target.closest(".track")){e.preventDefault();pd.scrollTop+=e.deltaY}
+},{passive:false});
+
+function openPD(card,isAcc){
+  const d=card.dataset,id=d.id,gal0=galOf(card),price=+d.price,orig=+d.orig,col=colorOf(d.name);
+  const hasUser=!!(UP[id]&&UP[id].length);
+  const n=Math.max(gal0.length,hasUser?gal0.length:5),off=Math.round(price*0.925);
+  const sizes=isAcc?[]:["S","M","L","XL","XXL"];
+  const dt=new Date(Date.now()+4*864e5),dd=dt.getDate();
+  const sf=(dd%10==1&&dd!=11)?"st":(dd%10==2&&dd!=12)?"nd":(dd%10==3&&dd!=13)?"rd":"th";
+  const dlv=dd+sf+" "+dt.toLocaleString("en-US",{month:"short"});
+  const all=[...card.parentNode.children],idx=all.indexOf(card);
+  const rel=[1,2,3,4].map(k=>all[(idx+k*3)%all.length]);
+  const feats=isAcc?[["Material","Premium blend"],["Care","Wipe with soft dry cloth"],["Color",col.n],["Pattern","Solid"]]
+    :[["Fit","Regular"],["Wash","Handwash"],["Pattern","Solid"],["Color",col.n],["Category",d.type],["Model Fit","Please Refer Size Chart Guide"]];
+  const slideHTML=k=>`<div class="slide" data-k="${k}">${gal0[k]?`<img src="${esc(gal0[k])}" alt="${esc(d.name)}" draggable="false" referrerpolicy="no-referrer">`:art(col.c,d.type)}${hasUser&&gal0[k]?'<span class="tag">YOUR PHOTO</span>':''}<span class="zlv" hidden></span></div>`;
+
+  pd.innerHTML=`<div class="lx-r1"><div class="lx-l"><button class="pback">← Back</button><span>◇ LUXE</span><span>✦ INDI</span></div>
+      <div class="lx-logo">FASHION</div><div class="lx-ic"><span>👤</span><span>🛍</span></div></div>
+      <div class="pd-card">
+    <div class="pd-in">
+      <div class="gal">
+        <div class="dots">${Array.from({length:n},(_,k)=>`<i data-k="${k}"${k?"":' class="on"'}></i>`).join("")}</div>
+        <div class="stack">
+          <div class="sw"><div class="track">${Array.from({length:n},(_,k)=>slideHTML(k)).join("")}</div></div>
+        </div>
+      </div>
+      <div class="pinfo">
+        <div class="crumb">Home / ${esc(d.type)} / ${esc(d.brand)}</div>
+        <h2>${esc(d.brand)}</h2>
+        <div class="pn">${esc(d.name)}</div>
+        <div class="sold">Sold By <b>Fashion Retail Pvt Ltd</b> &nbsp;＋</div>
+        <div class="pr">₹${fmt(price)}<s>MRP: ₹${fmt(orig)}</s><em>${d.disc}% OFF</em><span class="sp"></span><button class="ico wish" aria-label="Wishlist">♡</button><button class="ico" aria-label="Share">⇪</button></div>
+        <div class="tax">inclusive of all taxes</div>
+        <div class="perks"><div><i style="background:#cfcfcf"></i><i style="background:#c8a96a"></i><i style="background:#555"></i><i style="background:#111"></i></div><span><b>CLiQ Perks</b> | Login to view your benefits</span></div>
+        <div class="emi">EMI options starting from <b>₹${fmt(Math.max(99,Math.round(price*0.035)))}/month</b> ›</div>
+        <div class="offers"><div class="oh"><span>3 OFFERS</span><a>VIEW ALL</a></div>
+          <p>Use NORETURNS &amp; Get 7.5% off on a minimum purchase of ₹2,999. Applying this coupon makes eligible products non-returnable, exchange allowed wherever applicable. <b>Offer price ₹${fmt(off)}</b></p>
+          <p>Use Code VISATCL &amp; get 12% instant discount | Min purchase: ₹10,000 | Max discount: ₹2,500 on Visa Infinite Credit cards full swipe only</p>
+          <p>Use Code SAVE10 &amp; get flat 10% off | Min purchase: ₹1,599</p></div>
+        <div class="lbl">COLOUR <span>${esc(col.n)}</span></div>
+        <span class="swatch" style="background:${col.c}"></span>
+        ${sizes.length?`<div class="lbl">SIZE</div><div class="sizes">${sizes.map((s,k)=>`<button class="sz"${k==sizes.length-1?" disabled":""}>${s}</button>`).join("")}</div><div class="hint">Please check size chart to know the exact size to be ordered</div>`:""}
+        <div class="acts"><button class="buy">Buy Now</button><button class="add">Add To Bag</button></div>
+        <div class="pin"><input placeholder="Enter pincode" maxlength="6" inputmode="numeric"><button class="pchk">CHECK</button></div><div class="pmsg"></div>
+        <div class="dlv">Delivery by<b>${dlv}</b></div>
+        <div class="ret"><span>↺</span><div>3 Days Return and Replacement available<a>KNOW MORE</a></div></div>
+      </div>
+    </div>
+    <div class="tabs"><button class="on" data-t="0">Style Note &amp; Features</button><button data-t="1">Return &amp; Replacement Policy</button><button data-t="2">Manufacturer Details</button></div>
+    <div class="tp" data-t="0"><h3>Why it's special</h3>
+      <p>Reinvigorate your wardrobe with this ${esc(d.type.toLowerCase())} from ${esc(d.brand)}. Versatile and timeless, the ${esc(d.name)} features a classic design that effortlessly complements any ensemble. With its durable construction, it's built to withstand everyday wear and tear, making it a reliable wardrobe staple.</p>
+      <h3 style="margin-top:26px">Features</h3>
+      <div class="feat">${feats.map(f=>`<div><span>${esc(f[0])}</span><b style="font-weight:500">${esc(f[1])}</b></div>`).join("")}</div></div>
+    <div class="tp" data-t="1" hidden><h3>Return &amp; Replacement</h3><p>Easy 3 day return and replacement on eligible products. Items must be unused, unwashed, with all original tags and packaging intact.</p><p>Products bought with the NORETURNS coupon are non-returnable; exchange is allowed wherever applicable.</p></div>
+    <div class="tp" data-t="2" hidden><h3>Manufacturer Details</h3><p>Marketed by: Fashion Retail Pvt Ltd.</p><p>Brand: ${esc(d.brand)} | Country of origin: India</p></div>
+    <div class="rel"><h3>Inspired by browsing history</h3><div class="rel-g">${rel.map((c,k)=>{
+      const g=galOf(c),cc=colorOf(c.dataset.name).c;
+      return `<div class="rc" data-r="${k}"><div class="im">${g[0]?`<img src="${esc(g[0])}" alt="" loading="lazy" referrerpolicy="no-referrer">`:art(cc,c.dataset.type)}</div><b>${esc(c.dataset.brand)}</b><span>${esc(c.dataset.name)}</span><em>₹${fmt(+c.dataset.price)}<s>₹${fmt(+c.dataset.orig)}</s><u>${c.dataset.disc}% off</u></em></div>`}).join("")}</div></div>
+    </div>`;
+
+  /* pehli baar khule to ek history entry push karo (Back = list par wapas).
+     Related product / photo refresh par dobara push nahi hota. */
+  const wasHidden=pd.hidden;
+  pd.hidden=false;
+  if(wasHidden)history.pushState({pd:1},"");
+  document.body.style.overflow="hidden";pd.scrollTop=0;
+  pd.querySelector(".pback").onclick=backPD;
+  pd.querySelectorAll(".rc").forEach(el=>el.onclick=()=>openPD(rel[+el.dataset.r],isAcc));
+
+  /* gallery + zoom */
+  const slides=[...pd.querySelectorAll(".slide")],dots=[...pd.querySelectorAll(".dots i")];
+  const zooms=slides.map(makeZoom);
+  slides.forEach(sl=>{
+    const im=sl.querySelector("img");
+    if(im)im.addEventListener("error",()=>{im.outerHTML=art(col.c,d.type)},{once:true});
+  });
+  const track=pd.querySelector(".track");
+  /* custom smooth scroll: snap band karke ease-in-out animation, phir snap wapas */
+  let raf=0;
+  const go=k=>{
+    cancelAnimationFrame(raf);
+    const from=track.scrollTop,to=((k%n)+n)%n*track.clientHeight,dur=600,t0=performance.now();
+    if(Math.abs(to-from)<1)return;
+    track.style.scrollSnapType="none";
+    const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    const tick=now=>{
+      const t=Math.min(1,(now-t0)/dur);
+      track.scrollTop=from+(to-from)*ease(t);
+      if(t<1)raf=requestAnimationFrame(tick);
+      else{track.scrollTop=to;track.style.scrollSnapType=""}
+    };
+    raf=requestAnimationFrame(tick);
+  };
+  track.addEventListener("touchstart",()=>{cancelAnimationFrame(raf);track.style.scrollSnapType=""},{passive:true});
+  const curK=()=>Math.round(track.scrollTop/track.clientHeight);
+  const ctl=pd._ctl={n,idx:0,lock:0,go};
+  dots.forEach(x=>x.onclick=()=>{ctl.idx=+x.dataset.k;ctl.lock=Date.now()+620;go(ctl.idx)});
+  track.addEventListener("scroll",()=>{
+    const c=curK();if(Date.now()>ctl.lock)ctl.idx=c;
+    dots.forEach((x,j)=>x.classList.toggle("on",j===c));
+    zooms.forEach((z,j)=>{if(j!==c&&z.z>1)z.reset()});
+  });
+
+  /* tabs */
+  const tb=[...pd.querySelectorAll(".tabs button")],tp=[...pd.querySelectorAll(".tp")];
+  tb.forEach(b=>b.onclick=()=>{tb.forEach(x=>x.classList.toggle("on",x===b));tp.forEach(p=>p.hidden=p.dataset.t!==b.dataset.t)});
+
+  /* pincode */
+  pd.querySelector(".pchk").onclick=()=>{
+    const v=pd.querySelector(".pin input").value.trim();
+    pd.querySelector(".pmsg").textContent=/^\d{6}$/.test(v)?"✓ "+v+" par delivery available hai (3-5 din)":"Sahi 6 digit pincode daalo";
+  };
+
+  /* wishlist, size, bag */
+  const w=pd.querySelector(".wish");w.onclick=()=>{const on=w.classList.toggle("on");w.textContent=on?"♥":"♡"};
+  const szs=[...pd.querySelectorAll(".sz:not([disabled])")];
+  szs.forEach(b=>b.onclick=()=>szs.forEach(x=>x.classList.toggle("on",x===b)));
+  const add=pd.querySelector(".add");
+  add.onclick=()=>{if(szs.length&&!szs.some(x=>x.classList.contains("on"))){toast("Please select a size");return}add.textContent="Added ✓"};
+}
+
+/* ================= behaviour ================= */
+const cmp={lh:(a,b)=>a.dataset.price-b.dataset.price,hl:(a,b)=>b.dataset.price-a.dataset.price,disc:(a,b)=>b.dataset.disc-a.dataset.disc,"":(a,b)=>a.dataset.order-b.dataset.order};
+function init(sec,isAcc){
+  const $=s=>sec.querySelector(s),grid=$(".grid"),cards=[...grid.children],sel=new Set();let q="",sort="";
+  function update(){
+    let n=0;
+    cards.forEach(c=>{const ok=(!sel.size||sel.has(c.dataset.type))&&c.dataset.search.includes(q);c.hidden=!ok;if(ok)n++});
+    [...cards].sort(cmp[sort]).forEach(c=>grid.appendChild(c));
+    $(".count").textContent="("+n+" products)";
+    $(".empty").hidden=n>0;
+  }
+  $(".types").addEventListener("change",e=>{e.target.checked?sel.add(e.target.value):sel.delete(e.target.value);update()});
+  $(".q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();update()});
+  $(".sort").addEventListener("change",e=>{sort=e.target.value;update()});
+  grid.addEventListener("click",e=>{
+    const b=e.target.closest(".heart");
+    if(b){const on=b.classList.toggle("on");b.textContent=on?"♥":"♡";return}
+    const card=e.target.closest(".card");if(card)openPD(card,isAcc);
+  });
+  $(".ftog").addEventListener("click",e=>{const o=$(".layout").classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",o)});
+  grid.querySelectorAll(".img img").forEach(im=>im.addEventListener("error",()=>{const c=im.closest(".card");im.parentNode.innerHTML=art(colorOf(c.dataset.name).c,c.dataset.type)},{once:true}));
+}
+const KEYS=["men","women","children","accessories"];
+function show(k){
+  closePD();
+  document.querySelectorAll(".sec").forEach(s=>s.hidden=s.dataset.sec!==k);
+  document.querySelectorAll("nav.nav button").forEach(t=>t.classList.toggle("on",t.dataset.sec===k));
+  try{location.hash=k}catch(e){}
+}
+async function main(){
+  await Store.init();           /* pehle saved photos load */
+  buildAll();
+  document.querySelectorAll(".sec").forEach(s=>{
+    if(s.dataset.sec==="accessories"){
+      s.querySelectorAll(".sub").forEach(p=>init(p,true));
+      const sb=s.querySelectorAll(".subnav button");
+      sb.forEach(b=>b.addEventListener("click",()=>{
+        sb.forEach(x=>x.classList.toggle("on",x===b));
+        s.querySelectorAll(".sub").forEach(p=>p.hidden=p.dataset.sub!==b.dataset.sub);
+      }));
+    }else init(s,false);
+  });
+  document.querySelectorAll("nav.nav button").forEach(t=>t.addEventListener("click",()=>show(t.dataset.sec)));
+  show(KEYS.includes(location.hash.slice(1))?location.hash.slice(1):"men");
+}
+main();
+</script>
+</body>
+</html>

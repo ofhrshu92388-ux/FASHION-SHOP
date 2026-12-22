@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff">
+  <title>Europe Admin</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=melodrama@400,500&f[]=boska@400,500&f[]=general-sans@400,500,600&f[]=nunito@400,600&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg:#fff; --fg:#171717; --muted:#777; --line:#dedede; --soft:#f4efe8; --green:#3f7a3a;
+  --red:#b64336; --gold:#96783c; --blue:#2b5a8f; --sidebar:270px; --radius:4px;
+}
+* { box-sizing:border-box; }
+body { margin:0; color:var(--fg); background:#fafafa; font:14px/1.5 "General Sans","Nunito",Arial,sans-serif; }
+button,input,select,textarea { font:inherit; }
+button,a,input,select,textarea { -webkit-tap-highlight-color:transparent; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:2px solid var(--green); outline-offset:2px; }
+[hidden] { display:none!important; }
+a { color:inherit; text-decoration:none; }
+.login-screen { min-height:100vh; display:grid; place-items:center; padding:24px; background:var(--soft); }
+.login-card { width:min(420px,100%); padding:40px; border:1px solid var(--line); background:white; box-shadow:0 20px 70px #17171712; }
+.brand-mark { display:inline-flex; align-items:center; gap:9px; font:500 27px/1 "Melodrama",serif; letter-spacing:.06em; }
+.brand-mark span { padding:4px 6px; background:var(--fg); color:white; font:600 9px "General Sans",sans-serif; letter-spacing:.12em; }
+.eyebrow,.side-label { margin:0; color:var(--muted); font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
+.login-card .eyebrow { margin-top:42px; }
+h1,h2,h3,p { margin-top:0; }
+.login-card h1 { margin:7px 0 2px; font:400 34px "Boska",serif; }
+.muted { color:var(--muted); }
+.login-card .muted { margin-bottom:24px; }
+label { display:grid; gap:6px; margin:0 0 14px; color:#555; font-size:12px; }
+input,select,textarea { min-width:0; padding:10px 11px; border:1px solid var(--line); border-radius:var(--radius); background:white; color:var(--fg); }
+textarea { min-height:90px; resize:vertical; }
+.button { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:0 14px; border:1px solid var(--line); border-radius:30px; background:white; color:var(--fg); cursor:pointer; font-size:11px; font-weight:600; letter-spacing:.03em; transition:background .3s,color .3s,border .3s,transform .3s; }
+.button:hover { transform:translateY(-1px); border-color:#999; }
+.button:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+.button.primary { border-color:var(--fg); background:var(--fg); color:white; }
+.button.primary:hover { background:#444; }
+.button.danger { border-color:#e8c9c5; color:var(--red); }
+.button.small { min-height:30px; padding:0 10px; font-size:10px; }
+.button.full { width:100%; }
+.error { min-height:16px; margin:4px 0 12px; color:var(--red); font-size:11px; }
+.demo-hint { margin:14px 0 0; color:var(--muted); font-size:10px; text-align:center; }
+.app { min-height:100vh; }
+.sidebar { position:fixed; z-index:20; inset:0 auto 0 0; width:var(--sidebar); display:flex; flex-direction:column; padding:25px 16px 16px; border-right:1px solid var(--line); background:white; overflow-y:auto; }
+.sidebar .brand-mark { padding:0 10px 34px; font-size:24px; }
+.side-label { padding:0 11px 9px; font-size:9px; }
+#mainNav { display:grid; gap:3px; }
+#mainNav a { display:flex; align-items:center; gap:12px; min-height:42px; padding:0 12px; border-radius:3px; color:#666; font-size:14px; transition:background .25s,color .25s; }
+#mainNav a:hover,#mainNav a.active { background:var(--soft); color:var(--fg); }
+#mainNav a.active { font-weight:600; }
+#mainNav a:first-letter { width:17px; color:var(--green); }
+.nav-badge { margin-left:auto; min-width:18px; padding:0 6px; border-radius:20px; background:var(--red); color:#fff; font-size:10px; font-weight:600; text-align:center; }
+.sidebar-foot { display:flex; align-items:center; gap:8px; margin-top:auto; padding:15px 9px 3px; border-top:1px solid var(--line); color:var(--muted); font-size:10px; }
+.live-dot { width:7px; height:7px; border-radius:50%; background:var(--green); }
+.workspace { min-height:100vh; margin-left:var(--sidebar); }
+.topbar { position:sticky; top:0; z-index:15; min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:18px; padding:12px 32px; border-bottom:1px solid var(--line); background:#ffffffed; backdrop-filter:blur(14px); }
+.topbar h1 { margin:2px 0 0; font:500 21px "Boska",serif; }
+.top-actions { display:flex; align-items:center; gap:12px; }
+.global-search { display:flex; align-items:center; gap:8px; width:min(300px,25vw); margin:0; padding:0 10px; border:1px solid var(--line); border-radius:30px; }
+.global-search input { width:100%; padding:8px 0; border:0; outline:0; }
+.icon-button { width:36px; height:36px; display:inline-grid; place-items:center; border:1px solid var(--line); border-radius:50%; background:white; cursor:pointer; font-size:17px; }
+.user-menu { position:relative; }
+.user-button { display:flex; align-items:center; gap:8px; border:0; background:none; cursor:pointer; font-size:11px; }
+.avatar { width:30px; height:30px; display:grid; place-items:center; border-radius:50%; background:var(--soft); font-weight:600; }
+.user-dropdown { position:absolute; top:calc(100% + 10px); right:0; z-index:25; width:160px; padding:5px; border:1px solid var(--line); background:white; box-shadow:0 10px 25px #0001; }
+.user-dropdown .role-line { padding:8px 9px; color:var(--muted); font-size:10px; border-bottom:1px solid var(--line); }
+.user-dropdown button { width:100%; padding:9px; border:0; background:white; text-align:left; cursor:pointer; }
+.user-dropdown button:hover { background:var(--soft); }
+.mobile-menu,.scrim { display:none; }
+.content { max-width:1600px; margin:auto; padding:32px; }
+.page-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:22px; }
+.page-heading h2 { margin:4px 0; font:400 clamp(27px,3vw,38px)/1.1 "Boska",serif; }
+.page-heading p { margin:0; }
+.actions,.toolbar,.inline-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.grid { display:grid; gap:15px; }
+.stats { grid-template-columns:repeat(4,minmax(0,1fr)); margin-bottom:18px; }
+.card,.stat-card { min-width:0; border:1px solid var(--line); background:white; }
+.stat-card { padding:17px; }
+.stat-card span { color:var(--muted); font-size:11px; }
+.stat-card strong { display:block; margin-top:7px; font:500 26px "Boska",serif; }
+.stat-card small { color:var(--muted); font-size:10px; }
+.stat-card.alert strong { color:var(--red); }
+.card { padding:18px; }
+.card h3 { margin:0 0 13px; font:500 19px "Boska",serif; }
+.dashboard-grid { grid-template-columns:1.6fr 1fr; }
+.chart-card { min-height:260px; }
+canvas { width:100%; height:190px; }
+.table-wrap { width:100%; overflow:auto; border:1px solid var(--line); background:white; }
+table { width:100%; border-collapse:collapse; text-align:left; }
+th { padding:11px 12px; border-bottom:1px solid var(--line); color:var(--muted); font-size:9px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; }
+td { padding:11px 12px; border-bottom:1px solid #eee; font-size:11px; vertical-align:middle; }
+tbody tr:last-child td { border-bottom:0; }
+.thumb { width:42px; height:50px; object-fit:cover; background:var(--soft); vertical-align:middle; }
+.product-name { display:flex; align-items:center; gap:10px; min-width:190px; }
+.text-link { padding:0; border:0; background:none; color:var(--fg); cursor:pointer; font:inherit; text-decoration:underline; text-underline-offset:3px; }
+.status { display:inline-flex; padding:4px 8px; border-radius:20px; background:#f0f0f0; color:#555; font-size:9px; white-space:nowrap; }
+.status.active,.status.delivered,.status.paid,.status.completed,.status.approved,.status.in-stock { background:#e8f1e7; color:#356a31; }
+.status.draft,.status.pending,.status.requested,.status.low-stock,.status.cod-unverified { background:#faf0d9; color:#916b1c; }
+.status.hidden,.status.cancelled,.status.rejected,.status.blocked,.status.failed,.status.returned,.status.out-of-stock { background:#f8e9e7; color:#a03b31; }
+.status.confirmed,.status.packed,.status.shipped,.status.out-for-delivery,.status.picked-up,.status.refunded,.status.partially-refunded { background:#e6eef8; color:var(--blue); }
+.lowstock { color:var(--red); font-weight:600; }
+.toolbar { margin:0 0 12px; }
+.toolbar input[type=search] { min-width:200px; flex:1; }
+.toolbar select { min-width:130px; }
+.toolbar .button { flex:0 0 auto; }
+.toolbar label { margin:0; display:flex; align-items:center; gap:6px; }
+.pagination { display:flex; justify-content:flex-end; align-items:center; gap:8px; padding-top:12px; color:var(--muted); font-size:11px; }
+.empty { padding:35px 15px; color:var(--muted); text-align:center; }
+.pill { display:inline-flex; align-items:center; gap:5px; padding:4px 8px; margin:2px; border:1px solid var(--line); border-radius:30px; font-size:10px; }
+.form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 12px; }
+.form-grid .wide { grid-column:1/-1; }
+.check-row { display:flex; align-items:center; gap:8px; min-height:34px; }
+.check-row input { width:auto; }
+.image-preview { width:80px; height:90px; object-fit:cover; border:1px solid var(--line); background:var(--soft); }
+.inline-edit { width:85px; padding:6px; }
+.modal-layer { position:fixed; inset:0; z-index:60; display:grid; place-items:center; padding:18px; background:#17171780; backdrop-filter:blur(4px); }
+.modal { width:min(760px,100%); max-height:90vh; display:flex; flex-direction:column; border:1px solid var(--line); background:white; box-shadow:0 24px 80px #0003; animation:appear .24s ease-out; }
+.modal form { display:flex; flex-direction:column; min-height:0; }
+.modal-head,.modal-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 20px; border-bottom:1px solid var(--line); }
+.modal-head h2 { margin:3px 0 0; font:500 23px "Boska",serif; }
+.modal-body { overflow:auto; padding:18px 20px 0; }
+.modal-foot { justify-content:flex-end; border:0; border-top:1px solid var(--line); }
+.modal .error { padding:0 20px; }
+.toast-region { position:fixed; right:20px; bottom:20px; z-index:90; display:grid; gap:8px; }
+.toast { padding:12px 16px; border:1px solid var(--line); background:#171717; color:white; box-shadow:0 8px 25px #0002; animation:appear .25s ease-out; }
+.detail-list { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+.detail-box { padding:12px; border:1px solid var(--line); background:#fff; }
+.detail-box b { display:block; margin-bottom:5px; font-size:10px; text-transform:uppercase; letter-spacing:.08em; }
+.detail-box ol { margin:0; padding-left:18px; }
+.detail-box.full { grid-column:1/-1; }
+.invoice { margin:14px 0; padding:14px; border:1px solid var(--line); }
+.invoice h4 { margin:0 0 8px; font:500 16px "Boska",serif; }
+.invoice td { font-size:11px; }
+.invoice .total td { font-weight:600; border-top:1px solid var(--fg); }
+.hint { color:var(--muted); font-size:10px; }
+@keyframes appear { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:none; } }
+@media(max-width:1150px) { :root { --sidebar:235px; } .stats { grid-template-columns:repeat(3,1fr); } .content { padding:25px; } }
+@media(max-width:800px) {
+  .sidebar { transform:translateX(-105%); transition:transform .3s; box-shadow:12px 0 30px #0001; }
+  .sidebar.open { transform:translateX(0); }
+  .workspace { margin-left:0; }
+  .scrim:not([hidden]) { display:block; position:fixed; z-index:19; inset:0; border:0; background:#0005; }
+  .mobile-menu { display:inline-grid; flex:0 0 auto; }
+  .topbar { justify-content:flex-start; padding:12px 16px; }
+  .top-actions { margin-left:auto; }
+  .global-search { width:200px; }
+  .dashboard-grid { grid-template-columns:1fr; }
+}
+@media(max-width:560px) {
+  .topbar { min-height:66px; gap:8px; padding:10px; }
+  .topbar h1 { font-size:18px; }
+  .top-actions { gap:5px; }
+  .global-search { width:38px; padding:0 10px; border:0; }
+  .global-search input { position:absolute; top:68px; right:8px; width:calc(100vw - 16px); padding:9px; border:1px solid var(--line); background:white; }
+  .user-button { gap:4px; font-size:0; }
+  .content { padding:20px 12px; }
+  .page-heading { align-items:flex-start; flex-wrap:wrap; }
+  .page-heading h2 { font-size:29px; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .stat-card { padding:12px; }
+  .stat-card strong { font-size:22px; }
+  .form-grid,.detail-list { grid-template-columns:1fr; }
+  .form-grid .wide,.detail-box.full { grid-column:auto; }
+  .modal-layer { padding:8px; }
+  .modal { max-height:96vh; }
+  .modal-head,.modal-foot { padding:13px; }
+  .modal-body { padding:14px 13px 0; }
+  .table-wrap table { min-width:720px; }
+  .toolbar { align-items:stretch; }
+  .toolbar input[type=search] { flex-basis:100%; }
+  .toolbar select { flex:1; min-width:0; }
+}
+@media print {
+  body * { visibility:hidden!important; }
+  #modalLayer,#modalLayer * { visibility:visible!important; }
+  .sidebar,.topbar,.actions,.toolbar,.toast-region,#modalClose,#modalCancel,#modalSubmit,#printInvoice,.no-print { display:none!important; }
+  .modal-layer { display:block!important; position:static; padding:0; background:#fff; }
+  .modal { width:100%; max-height:none; border:0; box-shadow:none; }
+  .modal-head,.modal-body { padding:12px 0; }
+  .modal-foot { display:none; }
+  .workspace { margin:0; }
+  .content { display:none; }
+  body { background:#fff; }
+}
+  </style>
+  <script src="store.js"></script>
+  <script>
+  /* Fallback store: used ONLY when store.js is missing, so this file also runs standalone as a demo. */
+  if (!window.EuropeStore) {
+    window.EuropeStore = (() => {
+      const P = "europe_fb_";
+      const day = n => new Date(Date.now() - n * 864e5).toISOString();
+      const seed = () => ({
+        settings: { storeName:"Europe", logo:"", email:"hello@europe.test", phone:"+91 00000 00000", address:"Indore, Madhya Pradesh", currency:"INR", gst:12, lowStock:5, shipping:60, freeShippingLimit:999, demoEmail:"admin@europe.com", demoPassword:"admin123", users:[{name:"Store Manager",email:"manager@europe.com",password:"manager123",role:"Manager"},{name:"Order Desk",email:"orders@europe.com",password:"orders123",role:"Order Staff"}] },
+        brands: [{id:"b1",name:"Urban Line",logo:"",description:"Everyday basics",status:"active"},{id:"b2",name:"Nord",logo:"",description:"Premium denim",status:"active"}],
+        categories: [{id:"c1",name:"T-Shirts",kind:"type",image:"",audiences:["Men","Women"]},{id:"c2",name:"Jeans",kind:"type",image:"",audiences:["Men","Women"]},{id:"c3",name:"Men",kind:"audience",image:"",audiences:[]},{id:"c4",name:"Women",kind:"audience",image:"",audiences:[]}],
+        products: [
+          {id:"p1",name:"Classic White Tee",brand:"Urban Line",audience:"Men",type:"T-Shirts",category:"T-Shirts",sku:"EUR-1001",price:499,original:599,discount:17,stock:30,stockBySize:{S:8,M:12,L:10},sizes:["S","M","L"],colors:["White"],image:"",images:[],status:"active",badges:["Best Seller"],description:""},
+          {id:"p2",name:"Slim Fit Jeans",brand:"Nord",audience:"Men",type:"Jeans",category:"Jeans",sku:"EUR-1002",price:1499,original:1999,discount:25,stock:4,stockBySize:{M:2,L:2},sizes:["M","L"],colors:["Blue"],image:"",images:[],status:"active",badges:[],description:""},
+          {id:"p3",name:"Oversized Graphic Tee",brand:"Urban Line",audience:"Women",type:"T-Shirts",category:"T-Shirts",sku:"EUR-1003",price:699,original:699,discount:0,stock:0,stockBySize:{S:0,M:0},sizes:["S","M"],colors:["Black"],image:"",images:[],status:"draft",badges:["New Season"],description:""}
+        ],
+        customers: [{id:"u1",name:"Aarav Sharma",email:"aarav@example.com",phone:"9800000001",address:"Indore, MP",status:"Active",group:"Regular"},{id:"u2",name:"Priya Verma",email:"priya@example.com",phone:"9800000002",address:"Bhopal, MP",status:"Active",group:"VIP"}],
+        orders: [
+          {id:"ORD-1001",date:day(0),customer:"Aarav Sharma",customerId:"u1",email:"aarav@example.com",address:"12 MG Road, Indore",state:"Madhya Pradesh",total:998,paymentMethod:"UPI",paymentStatus:"Paid",status:"Confirmed",items:[{productId:"p1",name:"Classic White Tee",qty:2,price:499,size:"M"}]},
+          {id:"ORD-1002",date:day(1),customer:"Priya Verma",customerId:"u2",email:"priya@example.com",address:"5 Arera Colony, Bhopal",state:"Madhya Pradesh",total:1499,paymentMethod:"COD",paymentStatus:"Pending",status:"Pending",items:[{productId:"p2",name:"Slim Fit Jeans",qty:1,price:1499,size:"L"}]},
+          {id:"ORD-1003",date:day(3),customer:"Aarav Sharma",customerId:"u1",email:"aarav@example.com",address:"12 MG Road, Indore",state:"Madhya Pradesh",total:499,paymentMethod:"Card",paymentStatus:"Failed",status:"Cancelled",stockRestored:true,items:[{productId:"p1",name:"Classic White Tee",qty:1,price:499,size:"S"}]},
+          {id:"ORD-1004",date:day(5),customer:"Priya Verma",customerId:"u2",email:"priya@example.com",address:"5 Arera Colony, Bhopal",state:"Maharashtra",total:2198,paymentMethod:"UPI",paymentStatus:"Paid",status:"Delivered",items:[{productId:"p2",name:"Slim Fit Jeans",qty:1,price:1499,size:"M"},{productId:"p3",name:"Oversized Graphic Tee",qty:1,price:699,size:"S"}]}
+        ],
+        coupons: [{id:"k1",code:"WELCOME10",type:"Percentage",value:10,minOrder:499,usageLimit:100,expiry:"2027-12-31",status:"Active"}],
+        banners: [], reviews: [{id:"r1",rating:5,product:"Classic White Tee",customer:"Aarav Sharma",comment:"Great fit and fabric.",status:"Pending"}], inventory: []
+      });
+      const read = k => { try { const v = JSON.parse(localStorage.getItem(P + k)); if (v != null) return v; } catch {} return JSON.parse(JSON.stringify(seed()[k] ?? [])); };
+      const write = (k, v) => localStorage.setItem(P + k, JSON.stringify(v));
+      const nextId = k => k[0] + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      return {
+        getAll: k => read(k), save: (k, v) => write(k, v), getSettings: () => read("settings"),
+        getById: (k, id) => read(k).find(x => String(x.id) === String(id)), nextId,
+        add(k, item) { const list = read(k), rec = { id: item.id || nextId(k), ...item }; list.unshift(rec); write(k, list); return rec; },
+        update(k, id, patch) { write(k, read(k).map(x => String(x.id) === String(id) ? { ...x, ...patch } : x)); },
+        remove(k, id) { write(k, read(k).filter(x => String(x.id) !== String(id))); },
+        reset() { Object.keys(seed()).forEach(k => localStorage.removeItem(P + k)); }
+      };
+    })();
+  }
+  </script>
+</head>
+<body>
+  <main class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <a class="brand-mark" href="shop.html">Europe <span>ADMIN</span></a>
+      <p class="eyebrow">STORE MANAGEMENT</p>
+      <h1>Welcome back</h1>
+      <p class="muted">Sign in to manage your Europe store.</p>
+      <label>Email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="error" id="loginError" role="alert"></p>
+      <button class="button primary full">Sign in</button>
+      <p class="demo-hint" id="demoHint"></p>
+    </form>
+  </main>
+  <div class="app" id="app" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand-mark" href="shop.html">Europe <span>ADMIN</span></a>
+      <p class="side-label">MANAGEMENT</p>
+      <nav id="mainNav" aria-label="Admin sections">
+        <a href="shop.html">⌂ <span>Shop</span></a>
+        <a href="category.html">▥ <span>Categories Page</span></a>
+        <a href="clothshope.html">▦ <span>Clothing Catalog</span></a>
+        <a href="#dashboard" data-route="dashboard">◫ <span>Dashboard</span></a>
+        <a href="#products" data-route="products">▦ <span>Products</span></a>
+        <a href="#categories" data-route="categories">▤ <span>Categories</span></a>
+        <a href="#brands" data-route="brands">◈ <span>Brands</span></a>
+        <a href="#orders" data-route="orders">▣ <span>Orders</span><b class="nav-badge" id="badgeOrders" hidden></b></a>
+        <a href="#returns" data-route="returns">↺ <span>Returns &amp; Refunds</span><b class="nav-badge" id="badgeReturns" hidden></b></a>
+        <a href="#customers" data-route="customers">♙ <span>Customers</span></a>
+        <a href="#inventory" data-route="inventory">▥ <span>Inventory</span><b class="nav-badge" id="badgeStock" hidden></b></a>
+        <a href="#offers" data-route="offers">％ <span>Offers &amp; Coupons</span></a>
+        <a href="#banners" data-route="banners">▧ <span>Banners</span></a>
+        <a href="#reviews" data-route="reviews">☆ <span>Reviews</span></a>
+        <a href="#reports" data-route="reports">▨ <span>Reports</span></a>
+        <a href="#activity" data-route="activity">≡ <span>Activity Log</span></a>
+        <a href="#settings" data-route="settings">⚙ <span>Settings</span></a>
+      </nav>
+      <div class="sidebar-foot"><span class="live-dot"></span>Changes saved in this browser</div>
+    </aside>
+    <button class="scrim" id="scrim" aria-label="Close navigation" hidden></button>
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuToggle" aria-label="Open navigation">☰</button>
+        <div><p class="eyebrow">EUROPE STORE</p><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions">
+          <label class="global-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search products or orders" aria-label="Search products or orders"></label>
+          <button class="icon-button" id="notifications" aria-label="Notifications">♧</button>
+          <div class="user-menu"><button class="user-button" id="userButton" aria-expanded="false"><span class="avatar">E</span><span id="userName">Europe Admin</span>⌄</button><div class="user-dropdown" id="userDropdown" hidden><div class="role-line" id="userRole"></div><button data-user-action="profile">Settings</button><button data-user-action="logout">Logout</button></div></div>
+        </div>
+      </header>
+      <main class="content" id="pageContent" tabindex="-1"></main>
+    </div>
+  </div>
+  <div class="modal-layer" id="modalLayer" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><p class="eyebrow" id="modalEyebrow">EUROPE</p><h2 id="modalTitle"></h2></div><button class="icon-button" id="modalClose" aria-label="Close dialog">×</button></div>
+      <form id="entityForm"><div class="modal-body" id="modalBody"></div><p class="error" id="formError" role="alert"></p><div class="modal-foot"><button class="button" type="button" id="modalCancel">Cancel</button><button class="button primary" id="modalSubmit">Save changes</button></div></form>
+    </section>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script>
+(() => {
+  "use strict";
+  const Store = window.EuropeStore;
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch]));
+  const money = value => "₹" + Number(value || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+  const date = value => value ? new Date(value).toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}) : "—";
+  const dateTime = value => value ? new Date(value).toLocaleString("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}) : "—";
+  const ds = value => String(value || "").slice(0,10);
+  const labels = { dashboard:"Dashboard",products:"Products",categories:"Categories",brands:"Brands",orders:"Orders",returns:"Returns & Refunds",customers:"Customers",inventory:"Inventory",offers:"Offers & Coupons",banners:"Banners",reviews:"Reviews",reports:"Reports",activity:"Activity Log",settings:"Settings" };
+
+  /* ---------- Roles & permissions ---------- */
+  const ALL_ROUTES = Object.keys(labels);
+  const ROLES = ["Super Admin","Manager","Order Staff","Support","Content Editor","Staff"];
+  const ACCESS = {
+    "Super Admin": ALL_ROUTES,
+    "Manager": ALL_ROUTES.filter(r => !["settings","activity"].includes(r)),
+    "Order Staff": ["dashboard","orders","returns","inventory"],
+    "Support": ["dashboard","orders","returns","customers","reviews"],
+    "Content Editor": ["dashboard","banners","categories","brands","reviews"],
+    "Staff": ["dashboard","products","orders","returns","customers","inventory","offers"]
+  };
+  const currentUser = () => { try { return JSON.parse(sessionStorage.getItem("europe_admin_user") || "{}"); } catch { return {}; } };
+  const canAccess = (role, routeName) => (ACCESS[role] || ACCESS.Staff).includes(routeName);
+
+  /* ---------- Order constants & helpers ---------- */
+  const ORDER_FLOW = ["Pending","Confirmed","Packed","Shipped","Out for Delivery","Delivered"];
+  const ORDER_STATES = [...ORDER_FLOW,"Cancelled","Returned"];
+  const RETURN_REASONS = ["Damaged product","Wrong size","Wrong item received","Not as described","Changed mind","Other"];
+  const isPaid = o => ["Paid","Completed"].includes(o.paymentStatus);
+  const isLive = o => !["Cancelled","Returned"].includes(o.status);
+  const isCod = o => /cod|cash/i.test(o.paymentMethod || "");
+  const orderQty = o => (o.items||[]).reduce((n,i)=>n+Number(i.qty||1),0);
+
+  /* ---------- Activity log (who changed what) ---------- */
+  const LOG_KEY = "europe_admin_activity";
+  function logActivity(action, detail = "") {
+    try {
+      const u = currentUser(), list = JSON.parse(localStorage.getItem(LOG_KEY) || "[]");
+      list.unshift({ date:new Date().toISOString(), user:u.name || "Admin", role:u.role || "", action, detail });
+      localStorage.setItem(LOG_KEY, JSON.stringify(list.slice(0,300)));
+    } catch {}
+  }
+  const readLog = () => { try { return JSON.parse(localStorage.getItem(LOG_KEY) || "[]"); } catch { return []; } };
+
+  const $login = $("#loginScreen"), $app = $("#app"), $content = $("#pageContent"), $modal = $("#modalLayer");
+  let currentRoute = "dashboard", modalSubmit = null, productsPage = 1, productFilters = {}, selectedProducts = new Set();
+  const perPage = 10;
+
+  function notify(message) {
+    const node = document.createElement("div"); node.className = "toast"; node.textContent = message;
+    $("#toastRegion").append(node); setTimeout(() => node.remove(), 3300);
+  }
+  function records(key) { return Store.getAll(key); }
+  function status(value) { const state = String(value || "Draft").toLowerCase().replace(/\s+/g,"-"); return `<span class="status ${esc(state)}">${esc(value || "Draft")}</span>`; }
+  function head(title, description, actions = "") {
+    return `<div class="page-heading"><div><p class="eyebrow">${esc(labels[currentRoute] || "EUROPE")}</p><h2>${esc(title)}</h2><p class="muted">${esc(description)}</p></div><div class="actions">${actions}</div></div>`;
+  }
+  function button(label, action, css = "button", extra = "") { return `<button type="button" class="${css}" data-action="${esc(action)}" ${extra}>${esc(label)}</button>`; }
+  function setPageTitle(route) {
+    $("#pageTitle").textContent = labels[route] || "Dashboard";
+    document.title = `${labels[route] || "Dashboard"} — Europe Admin`;
+  }
+  function setBadge(id, count) { const n = $(id); if (!n) return; n.hidden = !count; n.textContent = count > 99 ? "99+" : count; }
+  function updateBadges() {
+    const settings = Store.getSettings();
+    setBadge("#badgeOrders", records("orders").filter(o => o.status === "Pending").length);
+    setBadge("#badgeReturns", records("orders").filter(o => o.returnRequest?.status === "Requested").length);
+    setBadge("#badgeStock", records("products").filter(p => Number(p.stock||0) <= Number(settings.lowStock||5)).length);
+  }
+  function updateRoleNav() {
+    const user = currentUser(), role = user.role || "Super Admin";
+    document.querySelectorAll("#mainNav [data-route]").forEach(link => { link.hidden = !canAccess(role, link.dataset.route); });
+    $("#userName").textContent = user.name || "Europe Admin";
+    $("#userRole").textContent = role;
+    $(".avatar").textContent = (user.name || "E").slice(0,1).toUpperCase();
+    updateBadges();
+  }
+  function route() {
+    const requested = location.hash.slice(1) || "dashboard";
+    const user = currentUser();
+    if (!user.email) { $app.hidden = true; $login.hidden = false; return; }
+    updateRoleNav();
+    const nav = $(`#mainNav [data-route="${CSS.escape(requested)}"]`);
+    if (nav?.hidden) { location.hash = "#dashboard"; return; }
+    currentRoute = labels[requested] ? requested : "dashboard";
+    setPageTitle(currentRoute);
+    document.querySelectorAll("#mainNav [data-route]").forEach(link => link.classList.toggle("active", link.dataset.route === currentRoute));
+    $login.hidden = true; $app.hidden = false;
+    $("#sidebar").classList.remove("open"); $("#scrim").hidden = true;
+    render();
+  }
+  function openModal(title, body, submit, eyebrow = "EUROPE ADMIN") {
+    $("#modalTitle").textContent = title; $("#modalEyebrow").textContent = eyebrow;
+    $("#modalBody").innerHTML = body; $("#formError").textContent = "";
+    $("#printInvoice")?.remove();
+    modalSubmit = submit; $modal.hidden = false; document.body.style.overflow = "hidden";
+    setTimeout(() => $("#modalBody input:not([type=hidden]),#modalBody select,#modalBody textarea")?.focus(), 20);
+  }
+  function closeModal() { $modal.hidden = true; document.body.style.overflow = ""; modalSubmit = null; $("#printInvoice")?.remove(); }
+  function field(name, value = "", type = "text", required = false, extra = "") {
+    const id = `f_${name}`, val = Array.isArray(value) ? value.join(", ") : value;
+    if (type === "checkbox") return `<label class="check-row wide"><input id="${id}" name="${esc(name)}" type="checkbox" ${value ? "checked" : ""} ${extra}> ${esc(name)}</label>`;
+    if (type === "textarea") return `<label class="wide">${esc(name)}<textarea id="${id}" name="${esc(name)}" ${required?"required":""} ${extra}>${esc(val)}</textarea></label>`;
+    const wide = extra === "wide" ? "wide" : "";
+    return `<label class="${wide}">${esc(name)}<input id="${id}" name="${esc(name)}" type="${type}" value="${esc(val)}" ${required?"required":""} ${wide ? "" : extra}></label>`;
+  }
+  function selectField(name, value, options, required = false) {
+    return `<label>${esc(name)}<select name="${esc(name)}" ${required?"required":""}>${options.map(x => `<option value="${esc(x)}" ${String(value)===String(x)?"selected":""}>${esc(x)}</option>`).join("")}</select></label>`;
+  }
+  function entityModal(key, title, schema, item = null) {
+    const body = `<div class="form-grid">${schema.map(f => {
+      const v = item?.[f.key] ?? f.default ?? "";
+      return f.options ? selectField(f.label,v,f.options,f.required) : field(f.label,v,f.type || "text",!!f.required,f.extra || "");
+    }).join("")}</div>`;
+    openModal(`${item ? "Edit" : "Add"} ${title}`,body,form => {
+      const data = {};
+      schema.forEach(f => {
+        const control = form.elements.namedItem(f.label);
+        if (f.type === "checkbox") data[f.key] = control.checked;
+        else if (f.type === "number") data[f.key] = Number(control.value || 0);
+        else data[f.key] = control.value.trim();
+      });
+      if (schema.some(f => f.required && !String(data[f.key] ?? "").trim())) throw new Error("Please complete all required fields.");
+      if (key === "coupons") {
+        data.code = data.code.toUpperCase();
+        if (data.type === "Percentage" && (data.value <= 0 || data.value > 100)) throw new Error("Percentage must be between 1 and 100.");
+        if (data.type === "Flat" && data.value <= 0) throw new Error("Flat discount must be greater than zero.");
+        if (records("coupons").some(c => String(c.code).toUpperCase() === data.code && c.id !== item?.id)) throw new Error("This coupon code already exists.");
+      }
+      if (item) Store.update(key,item.id,data); else Store.add(key,data);
+      logActivity(`${item ? "Updated" : "Added"} ${title}`, data.code || data.title || data.name || "");
+      notify(`${title} ${item ? "updated" : "added"}.`); closeModal(); render();
+    });
+  }
+  function entityTable(headers, rows, emptyText = "No records yet.") {
+    return rows.length ? `<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>` : `<div class="card empty">${esc(emptyText)}</div>`;
+  }
+
+  /* ---------- Stock + order logic ---------- */
+  function restoreStock(order) {
+    if (order.stockRestored) return false;
+    (order.items || []).forEach(item => {
+      const product = Store.getById("products", item.productId); if (!product) return;
+      const qty = Number(item.qty || 1), patch = { stock: Number(product.stock || 0) + qty };
+      if (item.size && product.stockBySize && item.size in product.stockBySize)
+        patch.stockBySize = { ...product.stockBySize, [item.size]: Number(product.stockBySize[item.size] || 0) + qty };
+      Store.update("products", product.id, patch);
+    });
+    return true;
+  }
+  function setOrderStatus(id, next) {
+    const order = Store.getById("orders", id); if (!order || order.status === next) return;
+    const patch = { status: next, history: [...(order.history || []), { status: next, date: new Date().toISOString(), by: currentUser().name || "Admin" }] };
+    if (["Cancelled","Returned"].includes(next) && restoreStock(order)) patch.stockRestored = true;
+    if (next === "Delivered" && isCod(order) && !isPaid(order)) patch.paymentStatus = "Paid"; // COD cash collected on delivery
+    Store.update("orders", id, patch);
+    logActivity("Order status", `${id}: ${order.status} → ${next}`);
+  }
+  function processRefund(id, amount) {
+    const order = Store.getById("orders", id); if (!order) throw new Error("Order not found.");
+    const total = Number(order.total || 0), done = Number(order.refundedAmount || 0), amt = Number(amount);
+    if (!(amt > 0)) throw new Error("Enter a refund amount greater than zero.");
+    if (amt + done > total) throw new Error(`Refund cannot exceed the remaining ${money(total - done)}.`);
+    const refunded = done + amt;
+    Store.update("orders", id, { refundedAmount: refunded, paymentStatus: refunded >= total ? "Refunded" : "Partially Refunded" });
+    logActivity("Refund", `${id}: ${money(amt)}`);
+  }
+  function processReturn(id, next) {
+    const order = Store.getById("orders", id); if (!order?.returnRequest) return;
+    const patch = { returnRequest: { ...order.returnRequest, status: next, updated: new Date().toISOString() } };
+    if (next === "Refunded") {
+      if (restoreStock(order)) patch.stockRestored = true;
+      patch.status = "Returned";
+      patch.history = [...(order.history || []), { status: "Returned", date: new Date().toISOString(), by: currentUser().name || "Admin" }];
+      if (isPaid(order) || order.paymentStatus === "Partially Refunded") { patch.paymentStatus = "Refunded"; patch.refundedAmount = Number(order.total || 0); }
+    }
+    Store.update("orders", id, patch);
+    logActivity("Return", `${id}: ${next}`);
+  }
+
+  /* ---------- Dashboard ---------- */
+  function dashboard() {
+    const orders = records("orders"), products = records("products"), customers = records("customers"), settings = Store.getSettings();
+    const paid = orders.filter(o => isPaid(o) && isLive(o)), today = new Date().toDateString();
+    const todays = orders.filter(o => new Date(o.date).toDateString() === today);
+    const todaySales = todays.filter(o => isPaid(o) && isLive(o)).reduce((n,o) => n + Number(o.total||0), 0);
+    const revenue = paid.reduce((n,o) => n + Number(o.total||0), 0);
+    const lowItems = products.filter(p => Number(p.stock||0) <= Number(settings.lowStock||5));
+    const pending = orders.filter(o => ["Pending","Confirmed","Packed"].includes(o.status)).length;
+    const returnsOpen = orders.filter(o => o.returnRequest && ["Requested","Approved","Picked Up"].includes(o.returnRequest.status)).length;
+    const failed = orders.filter(o => o.paymentStatus === "Failed").length;
+    const sold = orders.filter(isLive).flatMap(order => order.items || []).reduce((t,item) => { t[item.productId] = (t[item.productId]||0) + Number(item.qty||1); return t; }, {});
+    const stats = [
+      ["Today's sales", money(todaySales), `${todays.length} orders today`, ""],
+      ["Total revenue", money(revenue), "Paid, excluding cancelled/returned", ""],
+      ["Orders to process", pending, "Pending, confirmed or packed", pending ? "alert" : ""],
+      ["Open returns", returnsOpen, "Need approval, pickup or refund", returnsOpen ? "alert" : ""],
+      ["Low-stock items", lowItems.length, "At or below threshold", lowItems.length ? "alert" : ""],
+      ["Failed payments", failed, "Customers may need a follow-up", failed ? "alert" : ""],
+      ["Customers", customers.length, "Registered customers", ""],
+      ["Products", products.length, "In your catalog", ""]
+    ];
+    const recent = [...orders].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0,6).map(o => `<tr><td><button class="text-link" data-action="order-detail" data-id="${esc(o.id)}">${esc(o.id)}</button></td><td>${esc(o.customer)}</td><td>${date(o.date)}</td><td>${money(o.total)}</td><td>${status(o.status)}</td></tr>`);
+    const top = [...products].sort((a,b) => Number(sold[b.id]||0) - Number(sold[a.id]||0)).filter(p => sold[p.id]).slice(0,5);
+    const breakdown = ORDER_STATES.map(s => [s, orders.filter(o => o.status === s).length]).filter(x => x[1]);
+    return `${head("Store overview","A quick view of your catalog, orders and what needs attention today.")}
+      <div class="grid stats">${stats.map(s => `<article class="stat-card ${s[3]}"><span>${esc(s[0])}</span><strong>${esc(s[1])}</strong><small>${esc(s[2])}</small></article>`).join("")}</div>
+      <div class="grid dashboard-grid"><section class="card chart-card"><h3>Sales overview <select id="chartRange" aria-label="Sales chart range"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></h3><canvas id="salesChart" aria-label="Sales chart" role="img"></canvas></section>
+      <section class="card"><h3>Order status</h3>${breakdown.length ? breakdown.map(([s,n]) => `<p>${status(s)} <b>${n}</b></p>`).join("") : '<p class="muted">No orders yet.</p>'}</section>
+      <section class="card"><h3>Recent orders</h3>${entityTable(["Order","Customer","Date","Total","Status"],recent,"No orders yet.")}</section>
+      <section class="card"><h3>Top selling products</h3>${top.length ? top.map(p => `<p>${esc(p.name)} <span class="muted">· ${Number(sold[p.id]||0)} sold</span></p>`).join("") : '<p class="muted">Sales metrics will appear as orders are recorded.</p>'}
+        <h3 style="margin-top:18px">Low-stock alerts</h3>${lowItems.length ? lowItems.slice(0,8).map(p => `<p>${esc(p.name)} <span class="lowstock">· ${Number(p.stock||0)} left</span></p>`).join("") : '<p class="muted">No products currently need restocking.</p>'}</section></div>`;
+  }
+  function drawChart() {
+    const canvas = $("#salesChart"); if (!canvas) return;
+    const days = Number($("#chartRange")?.value || 7), ratio = devicePixelRatio || 1, box = canvas.getBoundingClientRect();
+    canvas.width = Math.max(300,box.width*ratio); canvas.height = 190*ratio;
+    const ctx = canvas.getContext("2d"); ctx.scale(ratio,ratio);
+    const orders = records("orders");
+    const data = Array.from({length:days},(_,i) => {
+      const d = new Date(); d.setDate(d.getDate()-(days-1-i));
+      const val = orders.filter(o => new Date(o.date).toDateString() === d.toDateString() && isPaid(o) && isLive(o)).reduce((n,o) => n + Number(o.total||0), 0);
+      return { label: days===7 ? d.toLocaleDateString("en-IN",{weekday:"short"}) : String(d.getDate()), value: val };
+    });
+    const w = box.width, h = 190, pad = 28, max = Math.max(100,...data.map(d => d.value)), step = (w-pad*2)/Math.max(1,data.length-1);
+    ctx.clearRect(0,0,w,h); ctx.strokeStyle = "#dedede"; ctx.lineWidth = 1;
+    for (let i=0;i<4;i++) { const y = pad+i*(h-pad*2)/3; ctx.beginPath(); ctx.moveTo(pad,y); ctx.lineTo(w-pad,y); ctx.stroke(); }
+    ctx.beginPath(); data.forEach((d,i) => { const x = pad+i*step, y = h-pad-(d.value/max)*(h-pad*2); i ? ctx.lineTo(x,y) : ctx.moveTo(x,y); });
+    ctx.strokeStyle = "#3f7a3a"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "#3f7a3a"; data.forEach((d,i) => { const x = pad+i*step, y = h-pad-(d.value/max)*(h-pad*2); ctx.beginPath(); ctx.arc(x,y,2.5,0,6.3); ctx.fill(); });
+    ctx.fillStyle = "#777"; ctx.font = "10px General Sans";
+    data.forEach((d,i) => { if (days <= 7 || i % 3 === 0) ctx.fillText(d.label,pad+i*step-8,h-7); });
+    ctx.fillText("₹"+max.toLocaleString("en-IN"),2,pad-6);
+  }
+
+  /* ---------- Products ---------- */
+  function productRows(list) {
+    const lowAt = Number(Store.getSettings().lowStock || 5);
+    return list.map(p => `<tr data-row="${esc(p.id)}"><td><input type="checkbox" data-product-select="${esc(p.id)}" ${selectedProducts.has(p.id)?"checked":""} aria-label="Select ${esc(p.name)}"></td>
+      <td><div class="product-name">${p.image?`<img class="thumb" src="${esc(p.image)}" alt="">`:'<span class="thumb"></span>'}<span>${esc(p.name)}<br><small class="muted">${esc(p.sku||p.id)}</small></span></div></td>
+      <td>${esc(p.brand)}</td><td>${esc(p.audience||"—")}</td><td>${esc(p.type)}</td><td>${money(p.price)}${Number(p.discount)>0?`<br><small class="muted">${Number(p.discount)}% off</small>`:""}</td><td class="${Number(p.stock||0)<=lowAt?"lowstock":""}">${Number(p.stock||0)}</td><td>${status(p.status)}</td>
+      <td><div class="inline-actions"><button class="button small" data-action="edit-product" data-id="${esc(p.id)}">Edit</button><button class="button small" data-action="duplicate-product" data-id="${esc(p.id)}">Duplicate</button><button class="button small danger" data-action="delete-product" data-id="${esc(p.id)}">Delete</button></div></td></tr>`);
+  }
+  function productsPageView() {
+    const all = records("products"), brands = records("brands"), categories = records("categories").filter(c => c.kind === "type");
+    const q = (productFilters.q||"").toLowerCase(), brand = productFilters.brand||"", category = productFilters.category||"", state = productFilters.status||"";
+    let filtered = all.filter(p => (!q||`${p.name} ${p.brand} ${p.sku} ${p.type}`.toLowerCase().includes(q)) && (!brand||p.brand===brand) && (!category||p.type===category) && (!state||p.status===state));
+    filtered.sort((a,b) => String(a[productFilters.sort||"name"]||"").localeCompare(String(b[productFilters.sort||"name"]||""),undefined,{numeric:true}));
+    const pages = Math.max(1,Math.ceil(filtered.length/perPage)); productsPage = Math.min(productsPage,pages);
+    const pageRows = filtered.slice((productsPage-1)*perPage,productsPage*perPage);
+    const filters = `<div class="toolbar"><input id="productSearch" type="search" placeholder="Search products" value="${esc(productFilters.q||"")}">
+      <select id="filterBrand"><option value="">All brands</option>${brands.map(b=>`<option ${brand===b.name?"selected":""}>${esc(b.name)}</option>`).join("")}</select>
+      <select id="filterCategory"><option value="">All categories</option>${categories.map(c=>`<option ${category===c.name?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
+      <select id="filterStatus"><option value="">All statuses</option>${["active","draft","hidden"].map(x=>`<option value="${x}" ${state===x?"selected":""}>${x}</option>`).join("")}</select>
+      <select id="productSort"><option value="name" ${!productFilters.sort||productFilters.sort==="name"?"selected":""}>Sort: Name</option><option value="price" ${productFilters.sort==="price"?"selected":""}>Price</option><option value="stock" ${productFilters.sort==="stock"?"selected":""}>Stock</option></select>
+      <button class="button" data-action="import-csv">Import CSV</button><button class="button" data-action="export-products">Export CSV</button><button class="button primary" data-action="add-product">＋ Add Product</button>
+      <input id="csvFile" type="file" accept=".csv,text/csv" hidden></div>`;
+    const bulk = selectedProducts.size ? `<div class="toolbar"><span>${selectedProducts.size} selected</span><select id="bulkStatus"><option value="">Change status…</option><option value="active">Active</option><option value="draft">Draft</option><option value="hidden">Hidden</option></select><button class="button" data-action="bulk-status">Apply</button><button class="button danger" data-action="bulk-delete">Delete selected</button></div>` : "";
+    return `${head("Products","Manage the products shown across your store.",button("Add Product","add-product","button primary"))}${filters}${bulk}
+      ${entityTable(["","Product","Brand","Audience","Type","Price","Stock","Status","Actions"],productRows(pageRows),"No products match your filters.")}
+      <div class="pagination"><span>Page ${productsPage} of ${pages} · ${filtered.length} products</span><button class="button small" data-action="page-prev" ${productsPage<=1?"disabled":""}>Previous</button><button class="button small" data-action="page-next" ${productsPage>=pages?"disabled":""}>Next</button></div>`;
+  }
+  function productModal(product = null, duplicate = false) {
+    const brands = records("brands").map(b=>b.name), types = records("categories").filter(c=>c.kind==="type").map(c=>c.name);
+    const p = product || {}, badges = p.badges || [], gstDefault = Number(Store.getSettings().gst || 0);
+    const body = `<div class="form-grid">
+      <label class="wide">Product name<input name="name" required value="${esc(duplicate?`${p.name||""} Copy`:p.name||"")}"></label>
+      ${selectField("Brand",p.brand||brands[0]||"",brands,true)}
+      ${selectField("Audience",p.audience||"Men",["Men","Women","Kids"],true)}
+      ${selectField("Type",p.type||types[0]||"",types,true)}
+      <label>SKU <span class="hint">(blank = auto)</span><input name="sku" value="${esc(duplicate?"":p.sku||"")}"></label>
+      <label>Price (₹)<input name="price" type="number" min="0.01" step="0.01" required value="${esc(p.price||"")}"></label>
+      <label>Original price / MRP (₹)<input name="original" type="number" min="0" step="0.01" required value="${esc(p.original||p.price||"")}"></label>
+      <label>Discount %<input name="discount" type="number" readonly value="${esc(p.discount||0)}"></label>
+      <label>Stock<input name="stock" type="number" min="0" step="1" required value="${esc(p.stock??0)}"></label>
+      <label>GST %<input name="gst" type="number" min="0" max="28" step="0.5" value="${esc(p.gst??gstDefault)}"></label>
+      <label>HSN code<input name="hsn" value="${esc(p.hsn||"")}"></label>
+      <label>Weight (grams)<input name="weight" type="number" min="0" value="${esc(p.weight||"")}"></label>
+      <label>Status<select name="status">${["active","draft","hidden"].map(x=>`<option ${p.status===x?"selected":""}>${x}</option>`).join("")}</select></label>
+      <label class="wide">Description<textarea name="description">${esc(p.description||"")}</textarea></label>
+      <label class="wide">Image URLs (one URL per line)<textarea name="images" id="productImages">${esc((p.images||[p.image].filter(Boolean)).join("\n"))}</textarea></label>
+      <div class="wide"><div id="imagePreviews" class="inline-actions" aria-live="polite"></div></div>
+      <div class="wide"><span>Sizes</span><div class="inline-actions">${["S","M","L","XL","XXL"].map(size=>`<label class="check-row"><input type="checkbox" name="size" value="${size}" ${(p.sizes||[]).includes(size)?"checked":""}>${size}</label>`).join("")}</div></div>
+      <label class="wide">Colors<input name="colors" value="${esc((p.colors||[]).join(", "))}" placeholder="Black, Navy, Ivory"></label>
+      <div class="wide"><span>Tags</span><div class="inline-actions">${["New Season","Featured","Best Seller"].map(t=>`<label class="check-row"><input type="checkbox" name="badge" value="${t}" ${badges.includes(t)?"checked":""}>${t}</label>`).join("")}</div></div>
+      <label>SEO title<input name="metaTitle" value="${esc(p.metaTitle||"")}"></label>
+      <label>URL slug<input name="slug" value="${esc(duplicate?"":p.slug||"")}" placeholder="classic-white-tee"></label>
+      <label class="wide">SEO description<textarea name="metaDescription" style="min-height:60px">${esc(p.metaDescription||"")}</textarea></label></div>`;
+    openModal(`${product&&!duplicate?"Edit":"Add"} product`,body,form => {
+      const data = new FormData(form), price = Number(data.get("price")), original = Number(data.get("original"));
+      if (!String(data.get("name")).trim() || !data.get("Brand") || !data.get("Type")) throw new Error("Name, brand and type are required.");
+      if (!(price>0) || original<price) throw new Error("Price must be greater than zero and original price must be at least the price.");
+      const stock = Number(data.get("stock"));
+      if (!Number.isInteger(stock) || stock<0) throw new Error("Stock must be a non-negative whole number.");
+      const images = String(data.get("images")||"").split(/[\n,]+/).map(x=>x.trim()).filter(Boolean);
+      if (images.some(src => !/^https?:\/\//i.test(src))) throw new Error("Images must use valid http or https URLs.");
+      const audience = data.get("Audience"), category = data.get("Type"), sizes = data.getAll("size");
+      const sku = String(data.get("sku")||"").trim() || `EUR-${Date.now().toString().slice(-8)}`;
+      const editingId = product && !duplicate ? product.id : null;
+      if (records("products").some(existing => existing.sku===sku && existing.id!==editingId)) throw new Error("That SKU is already in use.");
+      const keptBadges = badges.filter(b => !["New Season","Featured","Best Seller"].includes(b));
+      const next = {
+        name:String(data.get("name")).trim(), brand:data.get("Brand"), audience, type:category, category,
+        description:String(data.get("description")||"").trim(), price, original,
+        discount:Math.round((1-price/original)*100), sku, stock,
+        gst:Number(data.get("gst")||0), hsn:String(data.get("hsn")||"").trim(), weight:Number(data.get("weight")||0),
+        metaTitle:String(data.get("metaTitle")||"").trim(), metaDescription:String(data.get("metaDescription")||"").trim(),
+        slug:String(data.get("slug")||"").trim().toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/^-+|-+$/g,""),
+        stockBySize:product?.stockBySize || Object.fromEntries(sizes.map(s=>[s,0])), sizes,
+        colors:String(data.get("colors")||"").split(",").map(s=>s.trim()).filter(Boolean),
+        image:images[0]||"", images, status:data.get("status"), badges:[...keptBadges,...data.getAll("badge")],
+        createdAt:product?.createdAt || new Date().toISOString()
+      };
+      if (editingId) Store.update("products",editingId,next); else Store.add("products",{...next,id:Store.nextId("products")});
+      logActivity(editingId ? "Updated product" : "Added product", `${next.name} (${next.sku})`);
+      notify(`Product ${editingId?"updated":"saved"}.`); closeModal(); render();
+    },"PRODUCT CATALOG");
+    const priceInput = $('#modalBody [name="price"]'), originalInput = $('#modalBody [name="original"]'), discountInput = $('#modalBody [name="discount"]');
+    const calc = () => { const a = Number(priceInput.value), b = Number(originalInput.value); discountInput.value = b>=a&&b ? Math.round((1-a/b)*100) : 0; };
+    priceInput.addEventListener("input",calc); originalInput.addEventListener("input",calc);
+    const previewImages = () => {
+      const container = $("#imagePreviews"); container.replaceChildren();
+      $("#productImages").value.split(/[\n,]+/).map(url=>url.trim()).filter(url=>/^https?:\/\//i.test(url)).forEach((url,index) => {
+        const image = document.createElement("img"); image.className = "image-preview"; image.src = url; image.alt = `Product image ${index+1} preview`; container.append(image);
+      });
+    };
+    $("#productImages").addEventListener("input",previewImages); previewImages();
+  }
+
+  /* ---------- Categories / Brands ---------- */
+  function categoryView() {
+    const all = records("categories"), aud = all.filter(c=>c.kind==="audience"), types = all.filter(c=>c.kind==="type"), menus = all.filter(c=>c.kind==="menu");
+    const rows = [...aud,...types].map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.kind)}</td><td>${esc((c.audiences||[]).join(", "))}</td><td>${c.image?`<a href="${esc(c.image)}" target="_blank" rel="noopener">Preview</a>`:"—"}</td><td><button class="button small" data-action="edit-category" data-id="${esc(c.id)}">Edit</button> <button class="button small danger" data-action="delete-category" data-id="${esc(c.id)}">Delete</button></td></tr>`);
+    const groupRows = menus.map(c => `<tr><td>${esc(c.audience)}</td><td>${esc(c.name)}</td><td>${esc((c.links||[]).join(", "))}</td><td><button class="button small" data-action="edit-menu" data-id="${esc(c.id)}">Edit</button> <button class="button small danger" data-action="delete-menu" data-id="${esc(c.id)}">Delete</button></td></tr>`);
+    return `${head("Categories","Manage audience/type categories, category imagery and mega-menu links.",button("Add category","add-category","button primary"))}
+      <div class="toolbar">${button("Add mega-menu group","add-menu","button")}</div>
+      <section class="card"><h3>Audience and product type categories</h3>${entityTable(["Name","Kind","Audiences","Image","Actions"],rows)}</section>
+      <section class="card" style="margin-top:16px"><h3>Mega menu groups and links</h3>${entityTable(["Audience","Group","Links","Actions"],groupRows)}</section>`;
+  }
+  function brandsView() {
+    const brands = records("brands"), products = records("products");
+    const rows = brands.map(b => `<tr><td>${b.logo?`<img class="thumb" src="${esc(b.logo)}" alt=""> `:""}${esc(b.name)}</td><td>${products.filter(p=>p.brand===b.name).length}</td><td>${status(b.status)}</td><td>${esc(b.description||"—")}</td><td><button class="button small" data-action="edit-brand" data-id="${esc(b.id)}">Edit</button> <button class="button small danger" data-action="delete-brand" data-id="${esc(b.id)}">Delete</button></td></tr>`);
+    return `${head("Brands","Manage brand names and marks used by the product catalog.",button("Add brand","add-brand","button primary"))}${entityTable(["Brand","Products","Status","Description","Actions"],rows,"No brands yet.")}`;
+  }
+
+  /* ---------- Orders ---------- */
+  const val = id => $("#" + id)?.value || "";
+  function filteredOrders() {
+    const q = val("orderSearch").toLowerCase(), st = val("orderStatus"), pay = val("orderPayment"), ps = val("orderPayStatus"), from = val("orderFrom"), to = val("orderTo");
+    return records("orders").filter(o =>
+      (!q || `${o.id} ${o.customer} ${o.email||""} ${o.trackingNumber||""}`.toLowerCase().includes(q)) && (!st || o.status === st) &&
+      (!pay || (pay === "COD" ? isCod(o) : !isCod(o))) && (!ps || o.paymentStatus === ps) &&
+      (!from || ds(o.date) >= from) && (!to || ds(o.date) <= to)
+    ).sort((a,b) => new Date(b.date) - new Date(a.date));
+  }
+  function ordersView() {
+    const filter = val("orderStatus"), pay = val("orderPayment"), ps = val("orderPayStatus"), from = val("orderFrom"), to = val("orderTo"), search = val("orderSearch");
+    const list = filteredOrders();
+    const rows = list.map(o => `<tr><td><button class="text-link" data-action="order-detail" data-id="${esc(o.id)}">${esc(o.id)}</button></td><td>${date(o.date)}</td><td>${esc(o.customer)}</td><td>${orderQty(o)}</td><td>${money(o.total)}</td>
+      <td>${esc(o.paymentMethod||"—")}${isCod(o)&&!o.codVerified&&o.status==="Pending"?`<br>${status("COD unverified")}`:""}</td><td>${status(o.paymentStatus)}</td>
+      <td><select data-order-status="${esc(o.id)}">${ORDER_STATES.map(x=>`<option ${o.status===x?"selected":""}>${x}</option>`).join("")}</select></td>
+      <td><button class="button small" data-action="order-detail" data-id="${esc(o.id)}">View / Invoice</button></td></tr>`);
+    const opts = (arr, cur, all) => `<option value="">${all}</option>${arr.map(x=>`<option ${cur===x?"selected":""}>${x}</option>`).join("")}`;
+    return `${head("Orders","Review payments, fulfillment, invoices and customer order details.",button("Export CSV","export-orders","button"))}
+      <div class="toolbar"><input id="orderSearch" type="search" placeholder="Search order, customer or tracking no." value="${esc(search)}">
+      <select id="orderStatus">${opts(ORDER_STATES,filter,"All order statuses")}</select>
+      <select id="orderPayment">${opts(["COD","Prepaid"],pay,"COD + Prepaid")}</select>
+      <select id="orderPayStatus">${opts(["Paid","Pending","Failed","Refunded","Partially Refunded"],ps,"All payment statuses")}</select>
+      <label>From<input id="orderFrom" type="date" value="${esc(from)}"></label><label>To<input id="orderTo" type="date" value="${esc(to)}"></label></div>
+      ${entityTable(["Order ID","Date","Customer","Items","Total","Payment","Payment status","Order status",""],rows,"No orders found.")}
+      <p class="hint" style="margin-top:8px">${list.length} order(s). Cancelling or returning an order puts its items back into stock automatically. COD orders become Paid when marked Delivered.</p>`;
+  }
+  function orderDetails(id) {
+    const order = Store.getById("orders", id); if (!order) return;
+    const s = Store.getSettings(), gst = Number(s.gst || 0), total = Number(order.total || 0);
+    const rows = (order.items||[]).map(i => { const q = Number(i.qty||1); return `<tr><td>${esc(i.name)}${i.size?` <small class="muted">(${esc(i.size)})</small>`:""}</td><td>${q}</td><td>${money(i.price)}</td><td>${money(q*Number(i.price||0))}</td></tr>`; }).join("");
+    const tax = total * gst / (100 + gst), intra = !order.state || !s.state || String(order.state).toLowerCase() === String(s.state).toLowerCase();
+    const taxRows = intra
+      ? `<tr><td colspan="3">CGST (${gst/2}%)</td><td>${money(tax/2)}</td></tr><tr><td colspan="3">SGST (${gst/2}%)</td><td>${money(tax/2)}</td></tr>`
+      : `<tr><td colspan="3">IGST (${gst}%)</td><td>${money(tax)}</td></tr>`;
+    const hist = order.history?.length ? order.history : [{ status: "Pending", date: order.date }];
+    const timeline = ["Cancelled","Returned"].includes(order.status) || order.history?.length
+      ? hist.map(h => `<li>${esc(h.status)} · ${dateTime(h.date)}${h.by?` · ${esc(h.by)}`:""}</li>`).join("")
+      : ORDER_FLOW.map((step,index) => `<li>${index<=ORDER_FLOW.indexOf(order.status)?"✓":"○"} ${step}${index===0?` · ${date(order.date)}`:""}</li>`).join("");
+    const couriers = ["—", ...String(s.couriers || "").split(",").map(x=>x.trim()).filter(Boolean)];
+    const refunded = Number(order.refundedAmount || 0), canRefund = isPaid(order) || order.paymentStatus === "Partially Refunded";
+    const rr = order.returnRequest;
+    const body = `<div class="detail-list"><div class="detail-box"><b>Customer</b>${esc(order.customer)}<br>${esc(order.email||"")}</div>
+      <div class="detail-box"><b>Payment</b>${esc(order.paymentMethod||"—")} · ${esc(order.paymentStatus||"—")}<br>Total ${money(total)}${refunded?`<br><span class="muted">Refunded ${money(refunded)}</span>`:""}</div>
+      <div class="detail-box"><b>Shipping address</b>${esc(order.address||"Address not provided")}${order.state?`<br>${esc(order.state)}`:""}</div>
+      <div class="detail-box"><b>Order timeline</b><ol>${timeline}</ol></div></div>
+      <div class="invoice"><h4>Tax invoice · INV-${esc(order.id)}</h4><p class="hint">${esc(s.storeName||"Store")}${s.gstin?` · GSTIN ${esc(s.gstin)}`:""}<br>${esc(s.address||"")}<br>Invoice date: ${date(order.date)}</p>
+      <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody>${rows}${taxRows}<tr class="total"><td colspan="3">Total (incl. GST)</td><td>${money(total)}</td></tr></tbody></table></div>
+      <div class="form-grid no-print">
+      ${selectField("Order status",order.status,ORDER_STATES)}${selectField("Courier",order.courier||"—",couriers)}
+      <label>Tracking number<input name="Tracking number" value="${esc(order.trackingNumber||"")}"></label>
+      ${isCod(order)?`<label class="check-row" style="align-self:end"><input type="checkbox" name="COD verified" ${order.codVerified?"checked":""}> COD verified (call/OTP done)</label>`:"<span></span>"}
+      <label class="wide">Internal notes (not visible to customer)<textarea name="Internal notes">${esc(order.notes||"")}</textarea></label></div>
+      <div class="detail-list no-print" style="margin-bottom:14px">
+        <div class="detail-box"><b>Refund</b>${canRefund?`<div class="inline-actions"><input id="refundAmount" type="number" min="1" step="0.01" max="${total-refunded}" placeholder="Amount (max ${money(total-refunded)})" style="width:170px"><button type="button" class="button small" id="refundBtn">Process refund</button></div>`:'<span class="muted">Available once the order is paid.</span>'}</div>
+        <div class="detail-box"><b>Return request</b>${rr?`${status(rr.status)} <span class="muted">${esc(rr.reason)}</span><br><span class="hint">Manage it under Returns &amp; Refunds.</span>`:`<div class="inline-actions"><select id="returnReason">${RETURN_REASONS.map(r=>`<option>${r}</option>`).join("")}</select><button type="button" class="button small" id="returnBtn">Log return</button></div>`}</div></div>`;
+    openModal(`Order ${order.id}`,body,form => {
+      const d = new FormData(form), next = d.get("Order status"), courier = d.get("Courier");
+      Store.update("orders",id,{ trackingNumber:String(d.get("Tracking number")||"").trim(), courier:courier==="—"?"":courier, notes:String(d.get("Internal notes")||"").trim(), codVerified:!!d.get("COD verified") });
+      if (next !== order.status) setOrderStatus(id,next);
+      notify("Order details updated."); closeModal(); render();
+    },"ORDER DETAILS");
+    $("#modalSubmit").insertAdjacentHTML("beforebegin",'<button type="button" class="button" id="printInvoice">Print invoice</button>');
+    $("#printInvoice").addEventListener("click",() => window.print());
+    $("#refundBtn")?.addEventListener("click",() => {
+      try { processRefund(id,$("#refundAmount").value); notify("Refund recorded."); closeModal(); render(); } catch (e) { $("#formError").textContent = e.message; }
+    });
+    $("#returnBtn")?.addEventListener("click",() => {
+      Store.update("orders",id,{ returnRequest:{ reason:$("#returnReason").value, status:"Requested", date:new Date().toISOString() } });
+      logActivity("Return logged",`${id}: ${$("#returnReason").value}`); notify("Return request created."); closeModal(); render();
+    });
+  }
+
+  /* ---------- Returns & Refunds ---------- */
+  function returnsView() {
+    const list = records("orders").filter(o => o.returnRequest).sort((a,b) => new Date(b.returnRequest.date) - new Date(a.returnRequest.date));
+    const step = (id,label,next,css="button small") => `<button class="${css}" data-action="return-step" data-id="${esc(id)}" data-next="${esc(next)}">${label}</button>`;
+    const rows = list.map(o => {
+      const r = o.returnRequest, st = r.status;
+      const acts = st === "Requested" ? step(o.id,"Approve","Approved")+" "+step(o.id,"Reject","Rejected","button small danger")
+        : st === "Approved" ? step(o.id,"Mark picked up","Picked Up")
+        : st === "Picked Up" ? step(o.id,"Refund &amp; restock","Refunded","button small primary") : "—";
+      return `<tr><td><button class="text-link" data-action="order-detail" data-id="${esc(o.id)}">${esc(o.id)}</button></td><td>${date(r.date)}</td><td>${esc(o.customer)}</td><td>${esc(r.reason)}</td><td>${money(o.total)}</td><td>${status(st)}</td><td><div class="inline-actions">${acts}</div></td></tr>`;
+    });
+    return `${head("Returns & Refunds","Approve return requests, arrange pickup, then refund and put stock back.")}${entityTable(["Order","Requested","Customer","Reason","Order total","Status","Next step"],rows,"No return requests yet. Log one from an order's detail window.")}
+      <p class="hint" style="margin-top:8px">Flow: Requested → Approved → Picked Up → Refunded. "Refund &amp; restock" marks the order Returned, refunds paid orders in full and adds the items back to inventory.</p>`;
+  }
+
+  /* ---------- Customers ---------- */
+  const GROUPS = ["Regular","VIP","Wholesale","New"];
+  function customersView() {
+    const q = val("customerSearch").toLowerCase(), grp = val("customerGroup"), orders = records("orders");
+    const list = records("customers").filter(c => (!q || `${c.name} ${c.email} ${c.phone||""}`.toLowerCase().includes(q)) && (!grp || (c.group||"Regular") === grp));
+    const rows = list.map(c => {
+      const os = orders.filter(o => o.customerId === c.id), spent = os.filter(o => isLive(o) && isPaid(o)).reduce((n,o) => n + Number(o.total||0), 0);
+      return `<tr><td><button class="text-link" data-action="customer-detail" data-id="${esc(c.id)}">${esc(c.name)}</button></td><td>${esc(c.email)}</td><td>${esc(c.phone||"—")}</td><td>${os.length}</td><td>${money(spent)}</td>
+        <td><select data-customer-group="${esc(c.id)}">${GROUPS.map(g=>`<option ${(c.group||"Regular")===g?"selected":""}>${g}</option>`).join("")}</select></td><td>${status(c.status||"Active")}</td>
+        <td><button class="button small" data-action="toggle-customer" data-id="${esc(c.id)}">${c.status==="Blocked"?"Unblock":"Block"}</button></td></tr>`;
+    });
+    return `${head("Customers","Customer profiles, groups, lifetime spend and order histories.",button("Export CSV","export-customers","button"))}
+      <div class="toolbar"><input id="customerSearch" type="search" placeholder="Search name, email or phone" value="${esc(val("customerSearch"))}"><select id="customerGroup"><option value="">All groups</option>${GROUPS.map(g=>`<option ${grp===g?"selected":""}>${g}</option>`).join("")}</select></div>
+      ${entityTable(["Customer","Email","Phone","Orders","Total spent","Group","Status","Action"],rows,"No customers found.")}`;
+  }
+  function customerDetails(id) {
+    const c = Store.getById("customers",id); if (!c) return;
+    const os = records("orders").filter(o => o.customerId === id);
+    const rows = os.map(o => `<tr><td>${esc(o.id)}</td><td>${date(o.date)}</td><td>${money(o.total)}</td><td>${status(o.status)}</td></tr>`);
+    openModal(c.name,`<p>${esc(c.email)} · ${esc(c.phone||"")} · ${status(c.group||"Regular")}</p><p><b>Address</b><br>${esc(c.address||"Not provided")}</p>${entityTable(["Order","Date","Total","Status"],rows,"No order history.")}`,() => closeModal(),"CUSTOMER");
+  }
+
+  /* ---------- Inventory / Offers / Banners / Reviews ---------- */
+  function inventoryView() {
+    const settings = Store.getSettings(), list = records("products"), logs = records("inventory"), lowAt = Number(settings.lowStock||5);
+    const rows = list.map(p => {
+      const bySize = p.stockBySize||{}, sizes = [...new Set([...Object.keys(bySize),...(p.sizes||[])])];
+      const inputs = sizes.length ? sizes.map(size => `<label class="check-row">${esc(size)}<input class="inline-edit" type="number" min="0" value="${Number(bySize[size]||0)}" data-stock="${esc(p.id)}" data-size="${esc(size)}" aria-label="${esc(size)} stock for ${esc(p.name)}"></label>`).join("") : `<input class="inline-edit" type="number" min="0" value="${Number(p.stock||0)}" data-stock="${esc(p.id)}" aria-label="Stock for ${esc(p.name)}">`;
+      const n = Number(p.stock||0);
+      return `<tr><td>${esc(p.name)}<br><small class="muted">${esc(p.sku||p.id)}</small></td><td>${esc(p.brand)}</td><td><div class="inline-actions">${inputs}</div><small>Total: ${n}</small></td><td>${n===0?status("Out of stock"):n<=lowAt?status("Low stock"):status("In stock")}</td></tr>`;
+    });
+    const logRows = logs.slice(0,20).map(l => `<tr><td>${date(l.date)}</td><td>${esc(l.product)}</td><td>${esc(l.user)}</td><td>${l.quantity>0?"+":""}${Number(l.quantity)}</td></tr>`);
+    return `${head("Inventory",`Update available units. Alerts trigger at ${lowAt} units or fewer (change in Settings).`)}${entityTable(["Product","Brand","Stock (edit inline)","Stock health"],rows)}<section class="card" style="margin-top:16px"><h3>Stock change log</h3>${entityTable(["Date","Product","Updated by","Quantity"],logRows,"Stock changes will appear here.")}</section>`;
+  }
+  function offersView() {
+    const coupons = records("coupons"), brands = records("brands");
+    const rows = coupons.map(c => `<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.type)}</td><td>${c.type==="Percentage"?`${Number(c.value)}%`:money(c.value)}</td><td>${money(c.minOrder||0)}</td><td>${esc(c.expiry||"—")}${c.expiry&&c.expiry<ds(new Date().toISOString())?` ${status("Expired")}`:""}</td><td>${status(c.status)}</td><td><button class="button small" data-action="edit-coupon" data-id="${esc(c.id)}">Edit</button> <button class="button small danger" data-action="delete-coupon" data-id="${esc(c.id)}">Delete</button></td></tr>`);
+    return `${head("Offers & Coupons","Create customer coupon codes or apply a sale to a selection.",button("Create coupon","add-coupon","button primary"))}
+      <section class="card"><h3>Sale manager</h3><div class="toolbar"><select id="saleTarget"><option value="brand">Brand</option><option value="category">Category</option></select><select id="saleChoice">${brands.map(b=>`<option>${esc(b.name)}</option>`).join("")}</select><input id="salePercent" type="number" min="1" max="90" placeholder="Discount %"><button class="button primary" data-action="apply-sale">Apply sale</button><button class="button" data-action="clear-sale">Clear sale</button></div><p class="hint">Use for festival sales (Diwali, Holi…). "Clear sale" restores the original price.</p></section>
+      <section class="card" style="margin-top:16px"><h3>Coupons</h3>${entityTable(["Code","Type","Value","Minimum order","Expiry","Status","Actions"],rows)}</section>`;
+  }
+  function bannersView() {
+    const rows = records("banners").map(b => `<tr><td>${b.image?`<img class="thumb" src="${esc(b.image)}" alt=""> `:""}${esc(b.title)}</td><td>${esc(b.audience)}</td><td>${esc(b.placement||"home")}</td><td>${Number(b.order||0)}</td><td>${status(b.active?"Active":"Hidden")}</td><td><button class="button small" data-action="edit-banner" data-id="${esc(b.id)}">Edit</button> <button class="button small danger" data-action="delete-banner" data-id="${esc(b.id)}">Delete</button></td></tr>`);
+    return `${head("Banners","Manage homepage and category hero imagery.",button("Add banner","add-banner","button primary"))}${entityTable(["Banner","Audience","Placement","Order","Status","Actions"],rows)}`;
+  }
+  function reviewsView() {
+    const rows = records("reviews").map(r => `<tr><td>${"★".repeat(Math.max(0,Math.min(5,Number(r.rating||0))))}</td><td>${esc(r.product)}</td><td>${esc(r.customer)}</td><td>${esc(r.comment)}</td><td>${status(r.status)}</td><td><button class="button small" data-action="review-status" data-status="Approved" data-id="${esc(r.id)}">Approve</button> <button class="button small" data-action="review-status" data-status="Rejected" data-id="${esc(r.id)}">Reject</button> <button class="button small danger" data-action="delete-review" data-id="${esc(r.id)}">Delete</button></td></tr>`);
+    return `${head("Reviews","Moderate customer feedback before it appears publicly.")}${entityTable(["Rating","Product","Customer","Comment","Status","Actions"],rows,"No reviews to moderate.")}`;
+  }
+
+  /* ---------- Reports ---------- */
+  function reportData() {
+    const from = val("reportFrom"), to = val("reportTo");
+    const paid = records("orders").filter(o => isPaid(o) && isLive(o) && (!from || ds(o.date) >= from) && (!to || ds(o.date) <= to));
+    const productMap = new Map(records("products").map(p => [p.id,p]));
+    const lines = paid.flatMap(order => (order.items||[]).map(item => {
+      const product = productMap.get(item.productId) || {}, qty = Number(item.qty||1);
+      return { date:order.date, orderId:order.id, product:item.name, brand:product.brand||"", category:product.category||product.type||"", quantity:qty, sales:qty*Number(item.price||product.price||0), payment:order.paymentMethod||"" };
+    }));
+    return { paid, lines, from, to };
+  }
+  function sumBy(lines, key) { const t = {}; lines.forEach(l => { t[l[key]||"Other"] = (t[l[key]||"Other"]||0) + l.sales; }); return Object.entries(t).sort((a,b) => b[1]-a[1]).map(([n,v]) => `<tr><td>${esc(n)}</td><td>${money(v)}</td></tr>`); }
+  function reportsView() {
+    const { paid, lines, from, to } = reportData();
+    const gst = Number(Store.getSettings().gst||0), gross = paid.reduce((n,o) => n + Number(o.total||0), 0), tax = gross*gst/(100+gst);
+    const byDate = {}; paid.forEach(o => { const k = ds(o.date); byDate[k] = (byDate[k]||0) + Number(o.total||0); });
+    const dateRows = Object.entries(byDate).sort((a,b) => b[0].localeCompare(a[0])).map(([d,v]) => `<tr><td>${date(d)}</td><td>${money(v)}</td></tr>`);
+    const codTotal = paid.filter(isCod).reduce((n,o) => n + Number(o.total||0), 0);
+    return `${head("Reports","Sales summaries across orders, products, brands and categories.",button("Export report CSV","export-report","button primary"))}
+      <div class="toolbar"><label>From<input id="reportFrom" type="date" value="${esc(from)}"></label><label>To<input id="reportTo" type="date" value="${esc(to)}"></label></div>
+      <div class="grid stats"><article class="stat-card"><span>Paid sales</span><strong>${money(gross)}</strong><small>${paid.length} orders</small></article><article class="stat-card"><span>GST (${gst}%)</span><strong>${money(tax)}</strong><small>Included in sales</small></article><article class="stat-card"><span>Net sales</span><strong>${money(gross-tax)}</strong></article><article class="stat-card"><span>COD vs Prepaid</span><strong>${money(codTotal)}</strong><small>COD · Prepaid ${money(gross-codTotal)}</small></article></div>
+      <div class="grid dashboard-grid"><section class="card"><h3>Sales by product</h3>${entityTable(["Product","Sales"],sumBy(lines,"product"))}</section><section class="card"><h3>Sales by brand</h3>${entityTable(["Brand","Sales"],sumBy(lines,"brand"))}</section><section class="card"><h3>Sales by category</h3>${entityTable(["Category","Sales"],sumBy(lines,"category"))}</section><section class="card"><h3>Sales by payment method</h3>${entityTable(["Method","Sales"],sumBy(lines,"payment"))}</section><section class="card"><h3>Sales by date</h3>${entityTable(["Date","Sales"],dateRows)}</section></div>`;
+  }
+
+  /* ---------- Activity log ---------- */
+  function activityView() {
+    const rows = readLog().slice(0,200).map(l => `<tr><td>${dateTime(l.date)}</td><td>${esc(l.user)}</td><td>${esc(l.role)}</td><td>${esc(l.action)}</td><td>${esc(l.detail)}</td></tr>`);
+    return `${head("Activity Log","Who changed what, and when. Stored in this browser (last 300 events).",button("Clear log","clear-log","button danger"))}${entityTable(["When","User","Role","Action","Detail"],rows,"No activity recorded yet.")}`;
+  }
+
+  /* ---------- Settings ---------- */
+  function settingsView() {
+    const s = Store.getSettings(), users = s.users || [];
+    return `${head("Settings","Store profile, GST, shipping defaults and administrator roles.")}
+      <form class="card" id="settingsForm"><h3>Store profile & commerce</h3><div class="form-grid">
+      ${field("Store name",s.storeName)}${field("Logo URL",s.logo)}${field("Contact email",s.email,"email")}${field("Contact phone",s.phone,"tel")}
+      ${field("Address",s.address,"text",false,"wide")}${field("Currency",s.currency)}${field("GSTIN",s.gstin)}${field("Store state",s.state)}${field("GST %",s.gst,"number")}${field("Low-stock threshold",s.lowStock,"number")}
+      ${field("Shipping charge (₹)",s.shipping,"number")}${field("Free shipping limit (₹)",s.freeShippingLimit,"number")}
+      ${field("Courier partners",s.couriers,"text",false,"wide")}${field("Serviceable pincodes (comma separated, blank = all)",s.pincodes,"textarea")}
+      ${field("Maintenance mode",!!s.maintenance,"checkbox")}
+      ${field("Demo login email",s.demoEmail,"email")}${field("Demo login password",s.demoPassword,"text")}</div>
+      <p class="hint">Courier partners example: Delhivery, Shiprocket, Blue Dart. Maintenance mode is stored here for your shop page to read.</p>
+      <div class="actions"><button class="button primary">Save settings</button></div></form>
+      <section class="card" style="margin-top:16px"><div class="page-heading"><h3>Admin users and roles</h3>${button("Add admin user","add-user","button")}</div>
+      <p class="hint">Super Admin: everything · Manager: all except Settings/Activity · Order Staff: orders, returns, inventory · Support: customers, returns, reviews · Content Editor: banners, categories, brands, reviews · Staff: products, orders, customers, inventory, offers.</p>
+      ${entityTable(["Name","Email","Role","Actions"],users.map((u,i)=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td><button class="button small" data-action="edit-user" data-id="${i}">Edit</button> <button class="button small danger" data-action="delete-user" data-id="${i}">Remove</button></td></tr>`))}</section>
+      <section class="card" style="margin-top:16px"><h3>Reset demo data</h3><p class="muted">Restores the original local catalog and sample orders. This cannot be undone.</p>${button("Reset all browser data","reset-store","button danger")}</section>`;
+  }
+
+  function render() {
+    const views = {dashboard,products:productsPageView,categories:categoryView,brands:brandsView,orders:ordersView,returns:returnsView,customers:customersView,inventory:inventoryView,offers:offersView,banners:bannersView,reviews:reviewsView,reports:reportsView,activity:activityView,settings:settingsView};
+    $content.innerHTML = (views[currentRoute] || dashboard)();
+    if (currentRoute === "dashboard") { drawChart(); $("#chartRange").addEventListener("change",drawChart); }
+    updateBadges();
+  }
+  function safeDelete(collection, id, label) {
+    if (!confirm(`Delete this ${label}? This action cannot be undone.`)) return;
+    Store.remove(collection,id); logActivity(`Deleted ${label}`, String(id)); notify(`${label[0].toUpperCase()+label.slice(1)} deleted.`); render();
+  }
+  function categoryForm(item) {
+    const audienceOptions = ["Men","Women","Kids"];
+    const body = `<div class="form-grid">${field("Name",item?.name||"","text",true)}${selectField("Kind",item?.kind||"type",["audience","type"],true)}${field("Image URL",item?.image||"","url")}<label>Audiences<select name="Audiences" multiple size="3">${audienceOptions.map(a=>`<option ${item?.audiences?.includes(a)?"selected":""}>${a}</option>`).join("")}</select><span class="hint">Use Ctrl/⌘ to select more than one.</span></label></div>`;
+    openModal(`${item?"Edit":"Add"} category`,body,form => {
+      const data = new FormData(form), aud = [...form.elements.Audiences.selectedOptions].map(o=>o.value);
+      const value = {name:String(data.get("Name")||"").trim(),kind:data.get("Kind"),image:String(data.get("Image URL")||"").trim(),audiences:aud};
+      if (!value.name) throw new Error("Category name is required.");
+      if (item) Store.update("categories",item.id,value); else Store.add("categories",value);
+      logActivity("Saved category", value.name); notify("Category saved."); closeModal(); render();
+    });
+  }
+  function brandForm(item) {
+    const body = `<div class="form-grid">${field("Name",item?.name||"","text",true)}${field("Logo URL",item?.logo||"","url")}${field("Description",item?.description||"","textarea")}${selectField("Status",item?.status||"active",["active","draft"],true)}</div>`;
+    openModal(`${item?"Edit":"Add"} brand`,body,form => {
+      const data = new FormData(form), name = String(data.get("Name")||"").trim(), logo = String(data.get("Logo URL")||"").trim(), description = String(data.get("Description")||"").trim(), state = data.get("Status");
+      if (!name) throw new Error("Brand name is required.");
+      if (records("brands").some(brand => brand.name.toLowerCase()===name.toLowerCase() && brand.id!==item?.id)) throw new Error("A brand with this name already exists.");
+      if (item) {
+        Store.update("brands",item.id,{name,logo,description,status:state});
+        if (item.name !== name) Store.save("products",records("products").map(product => product.brand===item.name ? {...product,brand:name} : product));
+      } else Store.add("brands",{name,logo,description,status:state});
+      logActivity("Saved brand", name); notify("Brand saved."); closeModal(); render();
+    });
+  }
+  function menuForm(item) {
+    const body = `<div class="form-grid">${selectField("Audience",item?.audience||"Men",["Men","Women","Kids"],true)}${field("Group name",item?.name||"","text",true)}<label class="wide">Links (one per line)<textarea name="Links">${esc((item?.links||[]).join("\n"))}</textarea></label></div>`;
+    openModal(`${item?"Edit":"Add"} mega-menu group`,body,form => {
+      const d = new FormData(form), data = {audience:d.get("Audience"),name:String(d.get("Group name")||"").trim(),kind:"menu",links:String(d.get("Links")||"").split("\n").map(x=>x.trim()).filter(Boolean)};
+      if (!data.name) throw new Error("Group name is required.");
+      if (item) Store.update("categories",item.id,data); else Store.add("categories",data);
+      notify("Mega-menu group saved."); closeModal(); render();
+    });
+  }
+
+  /* ---------- CSV ---------- */
+  function exportCsv(data, filename) {
+    const list = Array.isArray(data) ? data : [], headers = [...new Set(list.flatMap(o => Object.keys(o)))];
+    const csv = [headers,...list.map(row => headers.map(h => Array.isArray(row[h]) ? row[h].join("|") : row[h]&&typeof row[h]==="object" ? JSON.stringify(row[h]) : row[h]??""))].map(row => row.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\r\n");
+    const blob = new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}), url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url);
+  }
+  function parseCsv(text) {
+    const rows = []; let row = [], cell = "", quoted = false;
+    for (let i=0;i<text.length;i++) { const c = text[i]; if (c==='"'&&quoted&&text[i+1]==='"') { cell += '"'; i++; } else if (c==='"') quoted = !quoted; else if (c===","&&!quoted) { row.push(cell); cell = ""; } else if ((c==="\n"||c==="\r")&&!quoted) { if (c==="\r"&&text[i+1]==="\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; } else cell += c; }
+    if (cell||row.length) { row.push(cell); rows.push(row); }
+    const headers = (rows.shift()||[]).map(x => x.trim().replace(/^\ufeff/,""));
+    return rows.filter(r => r.some(Boolean)).map(r => Object.fromEntries(headers.map((h,i) => [h,r[i]||""])));
+  }
+  function bulkProducts(action) {
+    if (!selectedProducts.size) return;
+    const selected = [...selectedProducts];
+    if (action==="delete" && !confirm(`Delete ${selected.length} selected products?`)) return;
+    const all = records("products");
+    if (action==="delete") Store.save("products",all.filter(p => !selectedProducts.has(p.id)));
+    else { const state = $("#bulkStatus").value; if (!state) return; Store.save("products",all.map(p => selectedProducts.has(p.id) ? {...p,status:state} : p)); }
+    logActivity(`Bulk ${action}`, `${selected.length} products`);
+    selectedProducts.clear(); notify("Bulk update complete."); render();
+  }
+  async function importCsv(file) {
+    try {
+      const data = parseCsv(await file.files[0].text());
+      const existing = records("products"), knownIds = new Set(existing.map(p=>p.id)), knownSkus = new Set(existing.map(p=>p.sku).filter(Boolean));
+      let generatedId = 0;
+      const imported = data.map(row => {
+        const id = String(row.id||"").trim() || `${Store.nextId("products")}_${++generatedId}`, sku = String(row.sku||"").trim() || `EUR-${Date.now().toString().slice(-8)}-${Math.random().toString(36).slice(2,5)}`;
+        if (knownIds.has(id)) throw new Error(`Duplicate product ID in CSV: ${id}`);
+        if (knownSkus.has(sku)) throw new Error(`Duplicate SKU in CSV: ${sku}`);
+        knownIds.add(id); knownSkus.add(sku);
+        const images = row.images ? String(row.images).split("|") : row.image ? [row.image] : [];
+        let stockBySize = {};
+        if (row.stockBySize) { try { stockBySize = JSON.parse(row.stockBySize); } catch { throw new Error(`Invalid stock-by-size JSON for ${row.name||id}.`); } }
+        const price = Number(row.price), original = Number(row.original||row.price), stock = Number(row.stock||0);
+        if (!row.name || !row.brand || !(price>0) || !Number.isFinite(original) || original<price || !Number.isInteger(stock) || stock<0) throw new Error(`Invalid required fields or pricing/stock for ${row.name||id}.`);
+        if (images.some(src => !/^https?:\/\//i.test(src))) throw new Error(`Invalid image URL for ${row.name||id}.`);
+        return {...row,id,sku,price,original,discount:Number(row.discount||0),stock,stockBySize,images,sizes:row.sizes?String(row.sizes).split("|"):[],colors:row.colors?String(row.colors).split("|"):[],badges:row.badges?String(row.badges).split("|"):[],status:String(row.status||"active").toLowerCase(),audience:row.audience||"Men",type:row.type||row.category||"Other",category:row.category||row.type||"Other",image:images[0]||row.image||""};
+      });
+      if (imported.some(product => !["active","draft","hidden"].includes(product.status))) throw new Error("CSV status values must be active, draft or hidden.");
+      const brandNames = new Set(records("brands").map(brand => brand.name.toLowerCase()));
+      imported.forEach(product => { if (!brandNames.has(product.brand.toLowerCase())) { Store.add("brands",{name:product.brand,logo:"",description:"",status:"active"}); brandNames.add(product.brand.toLowerCase()); } });
+      const typeCategories = records("categories").filter(item => item.kind==="type");
+      imported.forEach(product => {
+        const category = typeCategories.find(item => item.name.toLowerCase()===product.type.toLowerCase());
+        if (!category) { const created = Store.add("categories",{name:product.type,kind:"type",image:product.image,audiences:[product.audience]}); typeCategories.push(created); }
+        else if (!(category.audiences||[]).includes(product.audience)) { category.audiences = [...(category.audiences||[]),product.audience]; Store.update("categories",category.id,{audiences:category.audiences}); }
+      });
+      Store.save("products",[...imported,...existing]);
+      logActivity("Imported products CSV", `${imported.length} products`); notify(`${imported.length} products imported.`); render();
+    } catch (error) { notify(`Import failed: ${error.message}`); }
+    finally { file.value = ""; }
+  }
+
+  /* ---------- Events ---------- */
+  const LIVE_FILTER_INPUTS = ["productSearch","orderSearch","customerSearch"];
+  const LIVE_FILTER_CHANGES = ["orderStatus","orderPayment","orderPayStatus","orderSearch","orderFrom","orderTo","customerGroup","customerSearch","reportFrom","reportTo"];
+  function bindPageEvents() {
+    $content.oninput = event => {
+      if (LIVE_FILTER_INPUTS.includes(event.target.id)) {
+        const id = event.target.id, value = event.target.value, start = event.target.selectionStart;
+        if (id === "productSearch") { productFilters.q = value; productsPage = 1; }
+        render(); const next = $("#"+id); next?.focus(); next?.setSelectionRange(start,start);
+      }
+    };
+    $content.onchange = event => {
+      const t = event.target;
+      if (t.id==="filterBrand") { productFilters.brand = t.value; productsPage = 1; render(); }
+      if (t.id==="filterCategory") { productFilters.category = t.value; productsPage = 1; render(); }
+      if (t.id==="filterStatus") { productFilters.status = t.value; productsPage = 1; render(); }
+      if (t.id==="productSort") { productFilters.sort = t.value; render(); }
+      if (LIVE_FILTER_CHANGES.includes(t.id)) render();
+      if (t.id==="csvFile" && t.files?.[0]) importCsv(t);
+      if (t.id==="saleTarget") {
+        const options = t.value==="brand" ? records("brands").map(item=>item.name) : records("categories").filter(item=>item.kind==="type").map(item=>item.name);
+        $("#saleChoice").innerHTML = options.map(v => `<option>${esc(v)}</option>`).join("");
+      }
+      if (t.dataset.orderStatus) { setOrderStatus(t.dataset.orderStatus,t.value); notify("Order status updated."); render(); }
+      if (t.dataset.customerGroup) { Store.update("customers",t.dataset.customerGroup,{group:t.value}); logActivity("Customer group",`${t.dataset.customerGroup}: ${t.value}`); notify("Customer group updated."); }
+      if (t.dataset.stock !== undefined) {
+        const id = t.dataset.stock, product = Store.getById("products",id), quantity = Number(t.value);
+        if (!Number.isInteger(quantity) || quantity<0) { notify("Stock must be a non-negative whole number."); render(); return; }
+        let patch = {stock:quantity}, oldQuantity = Number(product.stock||0);
+        if (t.dataset.size) {
+          oldQuantity = Number(product.stockBySize?.[t.dataset.size]||0);
+          const stockBySize = {...(product.stockBySize||{}),[t.dataset.size]:quantity};
+          patch = {stockBySize,stock:Object.values(stockBySize).reduce((sum,v)=>sum+Number(v||0),0)};
+        }
+        Store.update("products",id,patch);
+        if (quantity !== oldQuantity) Store.add("inventory",{productId:id,product:product.name+(t.dataset.size?` (${t.dataset.size})`:""),user:currentUser().name||"Admin",quantity:quantity-oldQuantity,date:new Date().toISOString()});
+        logActivity("Stock change",`${product.name}${t.dataset.size?` (${t.dataset.size})`:""}: ${oldQuantity} → ${quantity}`);
+        render();
+      }
+      if (t.dataset.productSelect !== undefined) { t.checked ? selectedProducts.add(t.dataset.productSelect) : selectedProducts.delete(t.dataset.productSelect); render(); }
+    };
+    $content.onclick = async event => {
+      const el = event.target.closest("[data-action]"); if (!el) return; const action = el.dataset.action, id = el.dataset.id;
+      try {
+        if (action==="add-product") productModal();
+        else if (action==="edit-product") productModal(Store.getById("products",id));
+        else if (action==="duplicate-product") productModal(Store.getById("products",id),true);
+        else if (action==="delete-product") safeDelete("products",id,"product");
+        else if (action==="import-csv") $("#csvFile").click();
+        else if (action==="export-products") exportCsv(records("products"),"europe-products.csv");
+        else if (action==="page-prev") { productsPage--; render(); }
+        else if (action==="page-next") { productsPage++; render(); }
+        else if (action==="bulk-delete") bulkProducts("delete");
+        else if (action==="bulk-status") bulkProducts("status");
+        else if (action==="add-category") categoryForm();
+        else if (action==="edit-category") categoryForm(Store.getById("categories",id));
+        else if (action==="delete-category") safeDelete("categories",id,"category");
+        else if (action==="add-menu") menuForm();
+        else if (action==="edit-menu") menuForm(Store.getById("categories",id));
+        else if (action==="delete-menu") safeDelete("categories",id,"mega-menu group");
+        else if (action==="add-brand") brandForm();
+        else if (action==="edit-brand") brandForm(Store.getById("brands",id));
+        else if (action==="delete-brand") { const brand = Store.getById("brands",id); if (records("products").some(p=>p.brand===brand?.name)) { alert("This brand still has products. Reassign or remove those products before deleting the brand."); return; } safeDelete("brands",id,"brand"); }
+        else if (action==="order-detail") orderDetails(id);
+        else if (action==="export-orders") exportCsv(filteredOrders().map(o => ({orderId:o.id,date:o.date,customer:o.customer,email:o.email||"",items:orderQty(o),total:o.total,paymentMethod:o.paymentMethod||"",paymentStatus:o.paymentStatus||"",status:o.status,courier:o.courier||"",tracking:o.trackingNumber||"",refunded:o.refundedAmount||0})),"europe-orders.csv");
+        else if (action==="return-step") { processReturn(id,el.dataset.next); notify(`Return marked ${el.dataset.next}.`); render(); }
+        else if (action==="customer-detail") customerDetails(id);
+        else if (action==="export-customers") exportCsv(records("customers").map(c => ({name:c.name,email:c.email,phone:c.phone||"",group:c.group||"Regular",status:c.status||"Active"})),"europe-customers.csv");
+        else if (action==="toggle-customer") { const c = Store.getById("customers",id); Store.update("customers",id,{status:c.status==="Blocked"?"Active":"Blocked"}); logActivity(c.status==="Blocked"?"Unblocked customer":"Blocked customer",c.name); render(); }
+        else if (action==="add-coupon"||action==="edit-coupon") entityModal("coupons","coupon",[{key:"code",label:"Code",required:true},{key:"type",label:"Type",options:["Percentage","Flat"]},{key:"value",label:"Value",type:"number",required:true},{key:"minOrder",label:"Minimum order",type:"number"},{key:"usageLimit",label:"Usage limit",type:"number"},{key:"expiry",label:"Expiry date",type:"date"},{key:"status",label:"Status",options:["Active","Inactive"],default:"Active"}],action==="edit-coupon"?Store.getById("coupons",id):null);
+        else if (action==="delete-coupon") safeDelete("coupons",id,"coupon");
+        else if (action==="apply-sale"||action==="clear-sale") {
+          const target = $("#saleTarget").value, choice = $("#saleChoice").value, pct = action==="apply-sale" ? Number($("#salePercent").value) : 0;
+          if (action==="apply-sale" && !(pct>0&&pct<91)) throw new Error("Enter a discount percentage from 1 to 90.");
+          Store.save("products",records("products").map(p => (target==="brand"?p.brand===choice:p.type===choice) ? {...p,original:p.original||p.price,price:action==="apply-sale"?Math.round((p.original||p.price)*(1-pct/100)):p.original||p.price,discount:pct} : p));
+          logActivity(action==="apply-sale"?"Applied sale":"Cleared sale",`${target}: ${choice}${pct?` ${pct}%`:""}`);
+          notify(action==="apply-sale"?"Sale applied.":"Sale cleared."); render();
+        }
+        else if (action==="add-banner"||action==="edit-banner") {
+          const item = action==="edit-banner" ? Store.getById("banners",id) : null;
+          entityModal("banners","banner",[{key:"title",label:"Title",required:true},{key:"subtitle",label:"Subtitle"},{key:"image",label:"Image URL",type:"url",required:true},{key:"link",label:"Link"},{key:"audience",label:"Audience",options:["All","Men","Women","Kids"]},{key:"order",label:"Order",type:"number"},{key:"active",label:"Active",type:"checkbox",default:true},{key:"placement",label:"Placement",options:["home","category"]}],item);
+        }
+        else if (action==="delete-banner") safeDelete("banners",id,"banner");
+        else if (action==="review-status") { Store.update("reviews",id,{status:el.dataset.status}); logActivity("Review "+el.dataset.status,id); render(); }
+        else if (action==="delete-review") safeDelete("reviews",id,"review");
+        else if (action==="export-report") exportCsv(reportData().lines,"europe-sales-report.csv");
+        else if (action==="clear-log") { if (confirm("Clear the whole activity log?")) { localStorage.removeItem(LOG_KEY); render(); } }
+        else if (action==="add-user"||action==="edit-user") {
+          const settings = Store.getSettings(), index = action==="edit-user" ? Number(id) : -1, user = index>=0 ? settings.users[index] : null;
+          openModal(`${user?"Edit":"Add"} admin user`,`<div class="form-grid">${field("Name",user?.name||"","text",true)}${field("Email",user?.email||"","email",true)}${field("Password","","password",!user)}${selectField("Role",user?.role||"Staff",ROLES,true)}</div>${user?'<p class="hint">Leave password blank to keep the current one.</p>':""}`,form => {
+            const d = new FormData(form), email = d.get("Email").trim().toLowerCase(), pass = d.get("Password");
+            if (pass && pass.length < 6) throw new Error("Password must be at least 6 characters.");
+            if ((settings.users||[]).some((u,i) => i!==index && String(u.email).toLowerCase()===email)) throw new Error("An admin with this email already exists.");
+            const newUser = {name:d.get("Name").trim(),email:d.get("Email").trim(),password:pass||user?.password||"",role:d.get("Role")};
+            const users = [...settings.users]; if (index>=0) users[index] = newUser; else users.push(newUser);
+            Store.save("settings",{...settings,users}); logActivity(user?"Edited admin user":"Added admin user",`${newUser.email} (${newUser.role})`);
+            closeModal(); render(); notify("Admin user saved.");
+          });
+        }
+        else if (action==="delete-user") {
+          const settings = Store.getSettings(), users = settings.users.filter((_,i) => i!==Number(id));
+          if (!confirm("Remove this admin user?")) return;
+          Store.save("settings",{...settings,users}); logActivity("Removed admin user",settings.users[Number(id)]?.email||""); render();
+        }
+        else if (action==="reset-store") { if (confirm("Reset all Europe store data in this browser to the demo seed?")) { Store.reset(); localStorage.removeItem(LOG_KEY); sessionStorage.removeItem("europe_admin_user"); location.reload(); } }
+      } catch (error) { $("#formError").textContent = error.message; notify(error.message); }
+    };
+  }
+  const LOCK_KEY = "europe_login_lock";
+  const readLock = () => { try { return JSON.parse(localStorage.getItem(LOCK_KEY) || "{}"); } catch { return {}; } };
+  function bindGlobal() {
+    $("#entityForm").addEventListener("submit",event => {
+      event.preventDefault(); $("#formError").textContent = "";
+      try { if (modalSubmit) modalSubmit(event.currentTarget); } catch (error) { $("#formError").textContent = error.message; }
+    });
+    $("#modalClose").addEventListener("click",closeModal); $("#modalCancel").addEventListener("click",closeModal);
+    $modal.addEventListener("click",e => { if (e.target===$modal) closeModal(); });
+    document.addEventListener("keydown",e => { if (e.key==="Escape" && !$modal.hidden) closeModal(); });
+    $("#menuToggle").addEventListener("click",() => { $("#sidebar").classList.add("open"); $("#scrim").hidden = false; });
+    $("#scrim").addEventListener("click",() => { $("#sidebar").classList.remove("open"); $("#scrim").hidden = true; });
+    $("#userButton").addEventListener("click",() => { const dd = $("#userDropdown"); dd.hidden = !dd.hidden; $("#userButton").setAttribute("aria-expanded",String(!dd.hidden)); });
+    document.addEventListener("click",e => { if (!e.target.closest(".user-menu")) $("#userDropdown").hidden = true; });
+    $("#notifications").addEventListener("click",() => {
+      const settings = Store.getSettings(), lowCount = records("products").filter(p => Number(p.stock||0)<=Number(settings.lowStock||5)).length;
+      const pendingCount = records("orders").filter(o => o.status==="Pending").length, returnCount = records("orders").filter(o => o.returnRequest?.status==="Requested").length;
+      const parts = [];
+      if (pendingCount) parts.push(`${pendingCount} pending order${pendingCount===1?"":"s"}`);
+      if (returnCount) parts.push(`${returnCount} return request${returnCount===1?"":"s"}`);
+      if (lowCount) parts.push(`${lowCount} low-stock product${lowCount===1?"":"s"}`);
+      notify(parts.length ? parts.join(" · ") : "Nothing needs attention right now.");
+      if (pendingCount && canAccess(currentUser().role||"Super Admin","orders")) location.hash = "#orders";
+      else if (lowCount && canAccess(currentUser().role||"Super Admin","inventory")) location.hash = "#inventory";
+    });
+    $("#userDropdown").addEventListener("click",e => {
+      const action = e.target.dataset.userAction;
+      if (action==="logout") { logActivity("Logout"); sessionStorage.removeItem("europe_admin_user"); location.hash = ""; $("#userDropdown").hidden = true; route(); }
+      if (action==="profile") { $("#userDropdown").hidden = true; location.hash = "#settings"; }
+    });
+    $("#globalSearch").addEventListener("keydown",e => { if (e.key==="Enter") { productFilters.q = e.target.value; productsPage = 1; location.hash = "#products"; if (currentRoute==="products") render(); } });
+    $("#loginForm").addEventListener("submit",event => {
+      event.preventDefault();
+      const lock = readLock();
+      if (lock.until && Date.now() < lock.until) { $("#loginError").textContent = `Too many attempts. Try again in ${Math.ceil((lock.until-Date.now())/1000)}s.`; return; }
+      const d = new FormData(event.currentTarget), settings = Store.getSettings();
+      const email = String(d.get("email")||"").trim().toLowerCase(), password = String(d.get("password")||"").trim();
+      const user = settings.users?.find(item => String(item.email||"").trim().toLowerCase()===email);
+      if ((email===String(settings.demoEmail||"").trim().toLowerCase() && password===String(settings.demoPassword??"").trim()) || (user?.password && user.password===password)) {
+        localStorage.removeItem(LOCK_KEY); $("#loginError").textContent = "";
+        const isDemo = email===String(settings.demoEmail||"").trim().toLowerCase() && password===String(settings.demoPassword??"").trim();
+        sessionStorage.setItem("europe_admin_user",JSON.stringify({name:isDemo?"Europe Admin":user?.name||"Europe Admin",email,role:isDemo?"Super Admin":user?.role||"Staff"}));
+        logActivity("Login"); $login.hidden = true; $app.hidden = false; updateRoleNav(); if (!location.hash) location.hash = "#dashboard"; route();
+      } else {
+        const count = (lock.count||0)+1;
+        if (count >= 5) { localStorage.setItem(LOCK_KEY,JSON.stringify({count:0,until:Date.now()+60000})); $("#loginError").textContent = "Too many failed attempts. Locked for 60 seconds."; }
+        else { localStorage.setItem(LOCK_KEY,JSON.stringify({count,until:0})); $("#loginError").textContent = `Email or password is incorrect. ${5-count} attempt(s) left.`; }
+      }
+    });
+    document.addEventListener("submit",event => {
+      if (event.target.id !== "settingsForm") return;
+      event.preventDefault();
+      const form = new FormData(event.target), old = Store.getSettings();
+      const patch = {storeName:form.get("Store name").trim(),logo:form.get("Logo URL").trim(),email:form.get("Contact email").trim(),phone:form.get("Contact phone").trim(),address:form.get("Address").trim(),currency:form.get("Currency").trim()||"INR",gstin:form.get("GSTIN").trim().toUpperCase(),state:form.get("Store state").trim(),gst:Number(form.get("GST %")||0),lowStock:Number(form.get("Low-stock threshold")||5),shipping:Number(form.get("Shipping charge (₹)")||0),freeShippingLimit:Number(form.get("Free shipping limit (₹)")||0),couriers:form.get("Courier partners").trim(),pincodes:form.get("Serviceable pincodes (comma separated, blank = all)").trim(),maintenance:!!form.get("Maintenance mode"),demoEmail:form.get("Demo login email").trim(),demoPassword:form.get("Demo login password")};
+      if (patch.gstin && !/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(patch.gstin)) { notify("GSTIN format looks invalid (15 characters)."); return; }
+      if (patch.gst < 0 || patch.gst > 28) { notify("GST % must be between 0 and 28."); return; }
+      try { Store.save("settings",{...old,...patch}); logActivity("Saved settings"); notify("Store settings saved."); render(); } catch (error) { notify(error.message); }
+    });
+    window.addEventListener("hashchange",route);
+    window.addEventListener("resize",() => { if (currentRoute==="dashboard") drawChart(); });
+  }
+  function init() {
+    const settings = Store.getSettings();
+    $("#demoHint").textContent = `Demo login: ${settings.demoEmail} · ${settings.demoPassword}`;
+    bindGlobal(); bindPageEvents(); route();
+  }
+  try { init(); } catch (error) { $login.hidden = false; $app.hidden = true; $("#loginError").textContent = error.message; }
+})();
+  </script>
+</body>
+</html>
