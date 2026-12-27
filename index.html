@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Europe – European Fashion &amp; Clothing</title>
+  <title>VANSH | THE ROYAL FEMILY – European Fashion &amp; Clothing</title>
   <style>
     :root {
       --bg: #fff;
@@ -41,6 +41,22 @@
       font-weight: 300
     }
 
+    .intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      background: #000
+    }
+
+    .intro-screen img {
+      display: block;
+      width: min(70vw, 320px);
+      height: min(70vw, 320px);
+      object-fit: contain
+    }
+
     a {
       color: inherit;
       text-decoration: none
@@ -71,9 +87,26 @@
     }
 
     .logo {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 3px
+    }
+
+    .logo-name {
+      color: #e4c77e;
       font-size: 22px;
       letter-spacing: .12em;
-      font-weight: 300
+      font-weight: 700;
+      text-shadow: 0 0 12px rgba(228, 199, 126, .3)
+    }
+
+    .brand-tagline {
+      font-size: 8px;
+      font-weight: 400;
+      letter-spacing: .1em;
+      line-height: 1;
+      text-transform: none;
+      white-space: nowrap
     }
 
     nav {
@@ -139,17 +172,22 @@
 
     .s1 {
       background-color: #a8631f;
-      background-image: url('https://www.otaa.com/cdn/shop/files/hero-bf-c3.jpg?v=1793782610&width=2560')
+      background-image: url('https://sundeshaannex.in/wp-content/uploads/2026/03/Mens-Ethnic-Wear-Store.jpg')
     }
 
     .s2 {
       background-color: #c0752a;
-      background-image: url('https://fashionmagazine.mblycdn.com/fm/resized/2025/06/w2400/Milano-m-str-S26-0368.jpg')
+      background-image: url('https://in.g3fashion.com/cdn/shop/files/04-M-Mens-Indowestern-Banner.jpg?v=1795866647&width=1000')
     }
 
     .s3 {
       background-color: #7a3a14;
-      background-image: url('https://cdn.shopify.com/s/files/1/0182/8937/files/Walk-the-talk_tommy-ton-trunk-archive-0_large.jpg?v=1584599506')
+      background-image: url('https://weaverstory.com/cdn/shop/articles/WhatsApp_Image_2025-06-19_at_3.12.10_PM_bf11d1b9-8bff-46d2-9ebc-9e0c982b69de.jpg?v=1758004226')
+    }
+
+    .s4 {
+      background-color: #5b3525;
+      background-image: url('https://www.samyakk.com/blog/wp-content/uploads/2025/09/The-Complete-Guide-to-Ethnic-Wear-for-Men.jpg')
     }
 
     .hbar {
@@ -433,6 +471,38 @@
       }
     }
 
+    /* Mobile: active photo hamesha center me */
+    @media(max-width:860px) {
+      .coll-gallery {
+        position: relative;
+        height: 420px;
+        gap: 10px;
+        padding: 0 11%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none
+      }
+
+      .coll-gallery::-webkit-scrollbar {
+        display: none
+      }
+
+      .coll-panel,
+      .coll-panel.active {
+        flex: 0 0 100%;
+        min-width: 0;
+        scroll-snap-align: center
+      }
+
+      .coll-panel:not(.active) .coll-cap {
+        pointer-events: none
+      }
+
+      .coll-cap h3 {
+        font-size: 22px
+      }
+    }
+
     /* ===== ALL THAT YOU NEED ===== */
     .need {
       padding: 40px 0 24px
@@ -626,7 +696,8 @@
       background-position: center top;
       opacity: 0;
       transition: opacity .9s;
-      filter: brightness(.7)
+      filter: blur(8px) brightness(.7);
+      transform: scale(1.05)
     }
 
     .bs-bg.on {
@@ -636,13 +707,17 @@
     .bs-card {
       position: absolute;
       left: 50%;
-      top: 9%;
-      bottom: 20%;
-      width: min(62%, 860px);
+      top: 5%;
+      bottom: 13%;
+      width: min(90%, 1100px);
       transform: translateX(-50%);
       border-radius: 22px;
-      background: rgba(30, 20, 12, .45);
-      backdrop-filter: blur(3px);
+      border: 1px solid rgba(255, 255, 255, .24);
+      background-color: transparent;
+      background-position: center top;
+      background-size: cover;
+      background-repeat: no-repeat;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .22);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -652,16 +727,32 @@
     }
 
     .bs-title {
-      font-size: clamp(40px, 8vw, 96px);
+      max-width: 100%;
+      font-size: clamp(24px, 5vw, 64px);
       font-weight: 600;
-      letter-spacing: .06em;
-      line-height: 1
+      letter-spacing: .04em;
+      line-height: 1.1;
+      text-wrap: balance
     }
 
     .bs-brand {
-      font-size: clamp(11px, 1.6vw, 16px);
-      letter-spacing: .4em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
       margin-top: 6px
+    }
+
+    .bs-brand-name {
+      color: #e4c77e;
+      font-size: clamp(14px, 2vw, 20px);
+      font-weight: 700;
+      letter-spacing: .2em
+    }
+
+    .bs-brand-type {
+      font-size: clamp(9px, 1.2vw, 12px);
+      letter-spacing: .4em
     }
 
     .bs-tag {
@@ -693,16 +784,16 @@
     .bs-tabs {
       position: absolute;
       left: 50%;
-      bottom: 78px;
+      bottom: 20px;
       transform: translateX(-50%);
       display: flex;
-      gap: 6px;
-      padding: 6px;
+      gap: 4px;
+      padding: 4px;
       border-radius: 50px;
       background: rgba(40, 30, 20, .55);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, .25);
-      max-width: 94vw;
+      max-width: 88vw;
       overflow-x: auto;
       scrollbar-width: none
     }
@@ -716,16 +807,16 @@
       color: #fff;
       background: rgba(255, 255, 255, .08);
       font-family: Georgia, serif;
-      font-size: 17px;
-      padding: 5px 20px 5px 5px;
+      font-size: 14px;
+      padding: 4px 14px 4px 4px;
       border-radius: 40px;
       white-space: nowrap;
       transition: .3s
     }
 
     .bs-tab i {
-      width: 40px;
-      height: 40px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background-size: cover;
       background-position: center top;
@@ -737,39 +828,17 @@
       color: #2b1f16
     }
 
-    .bs-bar {
-      position: absolute;
-      left: 6vw;
-      right: 6vw;
-      bottom: 24px;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      font-size: 13px;
-      font-weight: 600
+    .brand-film {
+      padding: 36px 6vw;
+      background: #000
     }
 
-    .bs-track {
-      flex: 1;
-      height: 3px;
-      background: rgba(255, 255, 255, .35);
-      border-radius: 3px;
-      overflow: hidden
-    }
-
-    .bs-fill {
-      height: 100%;
-      width: 0;
-      background: #fff
-    }
-
-    .bs-pause {
-      background: none;
-      border: 0;
-      color: #fff;
-      font-size: 18px;
-      cursor: pointer;
-      width: 28px
+    .brand-film video {
+      display: block;
+      width: min(100%, 1200px);
+      max-height: 75vh;
+      margin: 0 auto;
+      object-fit: contain
     }
 
     @media(max-width:760px) {
@@ -778,23 +847,19 @@
       }
 
       .bs-card {
-        width: 88%;
-        top: 6%;
-        bottom: 26%
+        width: 94%;
+        top: 5%;
+        bottom: 13%
       }
 
       .bs-tab {
-        font-size: 14px;
-        padding-right: 14px
+        font-size: 12px;
+        padding-right: 10px
       }
 
       .bs-tab i {
-        width: 30px;
-        height: 30px
-      }
-
-      .bs-tabs {
-        bottom: 70px
+        width: 26px;
+        height: 26px
       }
     }
 
@@ -946,8 +1011,19 @@
 </head>
 
 <body>
+  <div class="intro-screen" id="intro-screen" aria-hidden="true">
+    <img
+      src="https://instagram.fbho4-5.fna.fbcdn.net/v/t51.82787-19/825323817_18098470331278832_2886409216442708606_n.jpg?_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=GClxMTHw5RJ-dkxAAH4ye7bjlQ4obmNDAQAB0j-ccb7-5&amp;ccb=7-5&amp;_nc_sid=669407&amp;efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&amp;_nc_ohc=SlxOJ4sfAs0Q7kNvwHBd_Eo&amp;_nc_oc=AdoI2SY_FHhCkhZfkOZJlAOxyY4yvSAgWq3igdLqB_0H5pjrxHrBkWpuX0gWXOrZErwbTQhFweYZ17rEQRdR889W&amp;_nc_zt=24&amp;_nc_ht=instagram.fbho4-5.fna&amp;_nc_gid=eOel4Sn_RhZkIOzzG6rBJw&amp;_nc_ss=7b7a8&amp;_nc_ct=FQQlChUKLDwVAhUCAAAA&amp;oh=00_AQUqanmSf2OpJC0d5nEcvzPrkrK3BZsdI0D9xu3PKXDWqA&amp;oe=6B35A382"
+      alt="Brand logo" fetchpriority="high">
+  </div>
+  <script>
+    window.setTimeout(() => document.getElementById('intro-screen').remove(), 1500);
+  </script>
   <header>
-    <a class="logo" href="shop.html">EUROPE</a>
+    <a class="logo" href="shop.html">
+      <span class="logo-name">VANSH</span>
+      <span class="brand-tagline">THE ROYAL FEMILY</span>
+    </a>
     <nav id="nav">
       <a href="#fort">Men</a>
       <a href="#dunes">Women</a>
@@ -965,14 +1041,17 @@
   </header>
 
   <section class="hero" id="hero">
-    <div class="slide s1 on">
-      <h1>EURO STYLE</h1>
+    <div class="slide s4 on">
+      <h1>ROYAL ETHNIC WEAR</h1>
+    </div>
+    <div class="slide s1">
+      <h1>RAJPUTANA STYLE</h1>
     </div>
     <div class="slide s2">
-      <h1>PARIS COUTURE</h1>
+      <h1>JAIPUR BANDHEJ</h1>
     </div>
     <div class="slide s3">
-      <h1>MILAN TAILORING</h1>
+      <h1>JODHPUR BANDHGALA</h1>
     </div>
     <div class="hbar">
       <button class="arrow" id="prev">← <span id="lbl">Explore</span></button>
@@ -1123,18 +1202,21 @@
     <div id="bsBgs"></div>
     <div class="bs-card">
       <div class="bs-title" id="bsTitle"></div>
-      <div class="bs-brand">EUROPE FASHION HOUSE</div>
+      <div class="bs-brand">
+        <span class="bs-brand-name">VANSH</span>
+        <span class="brand-tagline">THE ROYAL FEMILY</span>
+        <span class="bs-brand-type">FASHION HOUSE</span>
+      </div>
       <p class="bs-tag" id="bsTag"></p>
       <button class="bs-shop" id="bsShop">SHOP NOW</button>
     </div>
     <div class="bs-tabs" id="bsTabs"></div>
-    <div class="bs-bar">
-      <span id="bsCount"></span>
-      <div class="bs-track">
-        <div class="bs-fill" id="bsFill"></div>
-      </div>
-      <button class="bs-pause" id="bsPause" aria-label="Pause">❚❚</button>
-    </div>
+  </section>
+
+  <section class="brand-film" aria-label="VANSH fashion video">
+    <video autoplay muted loop playsinline controls preload="metadata">
+      <source src="https://instagram.frpr5-1.fna.fbcdn.net/o1/v/t16/f2/m84/AQMmFL0QHIRrAD-P0k-D1pAwIDX6qDso8ayT4_LdV-sG8fORJF8TmodltZTYSX31sPPkQas19T_ZYOgjYnNlBq1lYDBolcZWOKHa8TY.mp4?_nc_cat=109&amp;_nc_oc=Adqh239NIq0taBspmKWvJ68o5OOMcLNmMXtE4ZF_RvbMOyJRZ-jkqfYTRa63nPXJ-4ShFV4v7nJxbA7O7OWwcmnN&amp;_nc_sid=5e9851&amp;_nc_ht=instagram.frpr5-1.fna.fbcdn.net&amp;_nc_ohc=miIJSptJoMYQ7kNvwEXxrq2&amp;cb=e4b1dbfd-9f838c6d&amp;efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTQ5Mjk4NzU0MjkyNjYwOSwiYXNzZXRfYWdlX2RheXMiOjMwLCJ2aV91c2VjYXNlX2lkIjoxMDgyNywiZHVyYXRpb25fcyI6MTksInVybGdlbl9zb3VyY2UiOiJ3d3ciLCJxZV9ncm91cHMiOlsib2lsX3MiXX0%3D&amp;ccb=17-1&amp;vs=caf1ab37362af1f4&amp;_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC81RTlDQUEwQUU3QzY0M0IyQkM4RThEODY3MTk4MzU4NF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzc1RjdCNzA0OTlDRjREMDM5ODM5NUVDNTVEMkI0MTFFX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACai1LOCqPemBRUCKAJDMywXQDPEGJN0vGoYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZZapAQA&amp;_nc_gid=XnW8pCiXMRNf7n15n9ephg&amp;_nc_map=urlgen_bucketless&amp;_nc_zt=28&amp;_nc_ct=FQQlBhUKAA&amp;_nc_enc=U0g49Kqo9LPCESD-p0dYtjGCXIqZ1ugt9flCiqiIP1k-xIat-PQyGSakLRvotorn0TmKSaIg4KK9wiDJKCaLvejxPYvzLgUZDxcC0BbNADE9zAi-RNXQmreOE04&amp;oh=00_AQVI77Nwogyiylk_qETirxz6ntsw7nb5TCYC_X44rCqLaw&amp;oe=6B31B997" type="video/mp4">
+    </video>
   </section>
 
   <section class="split" id="culture">
@@ -1171,18 +1253,18 @@
     <div>
       <h3>Contact</h3>
       <ul>
-        <li>info@europe.example</li>
+        <li>info@vansh.example</li>
         <li>Customer Care</li>
         <li>Shipping &amp; Returns</li>
         <li>Terms of Use</li>
       </ul>
     </div>
   </footer>
-  <p class="copy">© 2026 Europe. All rights reserved.</p>
+  <p class="copy">© 2026 VANSH. All rights reserved.<br><span class="brand-tagline">THE ROYAL FEMILY</span></p>
 
   <script>
     const slides = [...document.querySelectorAll('.slide')], dots = document.getElementById('dots'), lbl = document.getElementById('lbl');
-    const names = ['Euro Style', 'Couture', 'Tailoring']; let i = 0, t;
+    const names = ['Royal Ethnic Wear', 'Rajputana Style', 'Jaipur Bandhej', 'Jodhpur Bandhgala']; let i = 0, t;
     slides.forEach((_, n) => { const b = document.createElement('button'); b.onclick = () => go(n); dots.appendChild(b) });
     function go(n) {
       i = (n + slides.length) % slides.length;
@@ -1204,7 +1286,14 @@
     const AUTO_MS = 5000;
     const canHover = window.matchMedia('(hover: hover)').matches;
     let collIndex = 0, collTimer = null;
-    function activateColl(n) { collIndex = n; panels.forEach((p, idx) => p.classList.toggle('active', idx === n)) }
+    const isMobile = window.matchMedia('(max-width: 860px)');
+    function setActive(n) { collIndex = n; panels.forEach((p, idx) => p.classList.toggle('active', idx === n)) }
+    function centerColl(behavior) {
+      if (!isMobile.matches) return;
+      const p = panels[collIndex];
+      collGallery.scrollTo({ left: p.offsetLeft - (collGallery.clientWidth - p.offsetWidth) / 2, behavior });
+    }
+    function activateColl(n) { setActive(n); centerColl('smooth') }
     function startAuto() { stopAuto(); collTimer = setInterval(() => activateColl((collIndex + 1) % panels.length), AUTO_MS) }
     function stopAuto() { clearInterval(collTimer); collTimer = null }
     panels.forEach((el, n) => {
@@ -1230,6 +1319,22 @@
         location.href = `clothshope.html#${section}`;
       }
     });
+    // Swipe karne par beech wali photo active hogi
+    let scrollWait;
+    collGallery.addEventListener('scroll', () => {
+      if (!isMobile.matches) return;
+      clearTimeout(scrollWait);
+      scrollWait = setTimeout(() => {
+        const mid = collGallery.scrollLeft + collGallery.clientWidth / 2;
+        const dist = p => Math.abs(p.offsetLeft + p.offsetWidth / 2 - mid);
+        setActive(panels.indexOf(panels.reduce((a, b) => dist(b) < dist(a) ? b : a)));
+      }, 120);
+    }, { passive: true });
+    collGallery.addEventListener('touchstart', stopAuto, { passive: true });
+    collGallery.addEventListener('touchend', startAuto, { passive: true });
+    collGallery.addEventListener('touchcancel', startAuto, { passive: true });
+    window.addEventListener('resize', () => centerColl('auto'));
+
     document.addEventListener('visibilitychange', () => { if (document.hidden) stopAuto(); else startAuto() });
     startAuto();
 
@@ -1278,15 +1383,16 @@
     /* ===== BRAND SHOWCASE JS ===== */
     (function () {
       const DATA = [
-        { name: 'Paris Couture', title: 'COUTURE', tag: 'Elegant dresses, tailored coats and chic everyday outfits.', img: 'https://www.otaa.com/cdn/shop/files/hero-bf-c3.jpg?v=1793782610&width=2560' },
-        { name: 'Milan Tailoring', title: 'TAILORING', tag: 'Sharp suits, fine wool and Italian leather shoes.', img: 'https://fashionmagazine.mblycdn.com/fm/resized/2025/06/w2400/Milano-m-str-S26-0368.jpg' },
-        { name: 'London Heritage', title: 'HERITAGE', tag: 'Trench coats, tweed jackets and classic knitwear.', img: 'https://www.otaa.com/cdn/shop/files/photo_1.jpg?v=1782235767&width=1100' },
-        { name: 'Nordic Minimal', title: 'MINIMAL', tag: 'Wool sweaters, neutral tones and clean, simple cuts.', img: 'https://cdn.shopify.com/s/files/1/0182/8937/files/Walk-the-talk_tommy-ton-trunk-archive-0_large.jpg?v=1584599506' }
+        { name: 'Jodhpuri Achkan', title: 'Jodhpuri Achkan', tag: 'Dulhe ki shahi pehchaan', img: 'https://koranm.com/cdn/shop/articles/Sherwani_Swagger_The_Groom_s_Guide_to_Ethnic_Indian_Clothing.png?v=1774675243' },
+        { name: 'Jodhpuri Bandhgala', title: 'Jodhpuri Bandhgala', tag: 'Rajwadi andaaz, har mehfil mein khaas', img: 'https://phbypriyanshu.com/cdn/shop/files/IMG_4927.jpg?v=1772820233&width=1024' },
+        { name: 'Blazer', title: 'Blazer', tag: 'Modern style, classy look', img: 'https://t3.ftcdn.net/jpg/17/17/72/58/240_F_1717725807_c7kof5hZnd3xnb8qUETJRxP6irLO2hvI.jpg' },
+        { name: 'Kurta Pajama', title: 'Kurta Pajama', tag: 'Har tyohaar ki sadgi aur shaan', img: 'https://cdn.shopify.com/s/files/1/0266/6276/4597/articles/white_ethnic_kurta_by_eta.jpg?v=1761312718' },
+        { name: 'Koti', title: 'Koti', tag: 'Ek layer, poora royal look', img: 'https://images.lifestyleasia.com/wp-content/uploads/sites/7/2020/11/26155613/Arjun-Kilachand-September20-034-1-scaled-e1606387832621-1570x900.jpg' }
       ];
       const DUR = 5000;
       const bgs = document.getElementById('bsBgs'), tabs = document.getElementById('bsTabs');
-      const fill = document.getElementById('bsFill'), pauseBtn = document.getElementById('bsPause');
-      let cur = 0, elapsed = 0, paused = false, last = performance.now();
+      const card = document.querySelector('.bs-card');
+      let cur = 0, elapsed = 0, last = performance.now();
       DATA.forEach((d, n) => {
         const bg = document.createElement('div');
         bg.className = 'bs-bg';
@@ -1302,17 +1408,16 @@
         cur = (n + DATA.length) % DATA.length; elapsed = 0;
         [...bgs.children].forEach((b, k) => b.classList.toggle('on', k === cur));
         [...tabs.children].forEach((b, k) => b.classList.toggle('on', k === cur));
-        document.getElementById('bsTitle').textContent = DATA[cur].title;
+        card.style.backgroundImage = `url('${DATA[cur].img}')`;
+        const title = document.getElementById('bsTitle');
+        title.textContent = DATA[cur].title;
         document.getElementById('bsTag').textContent = DATA[cur].tag;
-        document.getElementById('bsCount').textContent = (cur + 1) + '  |  ' + DATA.length;
       }
       function tick(now) {
         const dt = now - last; last = now;
-        if (!paused && !document.hidden) { elapsed += dt; if (elapsed >= DUR) show(cur + 1) }
-        fill.style.width = Math.min(elapsed / DUR * 100, 100) + '%';
+        if (!document.hidden) { elapsed += dt; if (elapsed >= DUR) show(cur + 1) }
         requestAnimationFrame(tick);
       }
-      pauseBtn.onclick = () => { paused = !paused; pauseBtn.textContent = paused ? '▶' : '❚❚' };
       document.getElementById('bsShop').onclick = () => {
         location.href = `clothshope.html#${cur === 0 ? 'women' : 'men'}`;
       };
@@ -1327,4 +1432,4 @@
   </script>
 </body>
 
-</html>
+</html>~
